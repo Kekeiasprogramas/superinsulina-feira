@@ -1,0 +1,21 @@
+
+:root{ --tap:56px; --tap-sm:44px; --radius:16px; --radius-2:22px; }
+.page{ padding:24px 0 72px; }
+.panel{ border-radius: var(--radius-2); box-shadow: var(--shadow-2); }
+h1{ font-size:2rem; line-height:1.2; } h2{ font-size:1.35rem; } .badge{ font-size:1rem; }
+.header .nav a{ padding:10px 14px; border-radius:12px; }
+.header .actions .btn{ height: var(--tap-sm); }
+.input, select.input{ min-height: var(--tap-sm); font-size:1rem; }
+.btn{ min-height: var(--tap); font-weight:700; letter-spacing:.2px; }
+.btn.ghost, .btn.warn, .btn.success{ min-height: var(--tap-sm); }
+.grid.two{ grid-template-columns:1fr 1fr; gap:14px; }
+.grid.three{ grid-template-columns:1fr 1fr 1fr; gap:14px; }
+.grid.four{ grid-template-columns:1fr 1fr 1fr 1fr; gap:14px; }
+.card{ border-radius: var(--radius); }
+.canvas-wrap{ width:100%; height: clamp(360px, 70vh, 860px); }
+.canvas-wrap.full{ height: calc(100vh - 160px); }
+#siCanvas{ width:100%; height:100%; display:block; }
+.ctrl-bar{ position: sticky; top:-1px; z-index:15; background: var(--glass); backdrop-filter: blur(8px); padding:10px; border-radius:14px; }
+.ctrl-bar .btn{ flex:1 0 180px; }
+@media (max-width:960px){ .grid.four{ grid-template-columns:1fr 1fr; } }
+@media (max-width:680px){ .grid.three{ grid-template-columns:1fr 1fr; } .btn{ min-height:48px; } }

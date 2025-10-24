@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ site_name }} — {% block title %}{% endblock %}</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <meta name="theme-color" content="#2AA9FF">
+
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="preload" href="{{ url_for('static', filename='img/logo.svg') }}" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme_pro.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tablet.css') }}">
+
+  <!-- Ajustes visuais específicos desta base; mova para style.css se quiser -->
+  <style>
+    :root{
+      --brand-1:#2aa9ff;
+      --brand-2:#29c67a;
+      --ink-1:#0d1b2a;
+      --ink-2:#334155;
+      --ink-3:#64748b;
+      --bg:#f5f7fb;
+      --glass: rgba(255,255,255,.65);
+      --radius:14px;
+      --radius-sm:10px;
+      --shadow: 0 8px 24px rgba(13,27,42,.08);
+      --shadow-2:0 12px 32px rgba(13,27,42,.12);
+    }
+    html,body{height:100%}
+    body{margin:0; background:var(--bg); color:var(--ink-1); -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+
+    .container{width:min(1100px, 92%); margin:0 auto}
+    .bg{background:var(--bg)}
+
+    /* TOPBAR */
+    .topbar{
+      position: sticky; top:0; z-index:40;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:
+        linear-gradient(90deg, rgba(42,169,255,.95), rgba(41,198,122,.95));
+      box-shadow: var(--shadow);
+    }
+    .topbar-inner{display:flex; align-items:center; gap:16px; padding:14px 0}
+    .logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; font-weight:700}
+    .logo img{width:28px; height:28px}
+    .logo span{letter-spacing:.2px}
+
+    /* NAV */
+    .nav-wrap{display:flex; align-items:center; gap:18px; margin-left:auto}
+    .nav{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+    .nav a{color:#ecfeff; text-decoration:none; font-weight:600; padding:6px 10px; border-radius:8px; opacity:.92}
+    .nav a:hover{background:rgba(255,255,255,.14); opacity:1}
+    .nav a.is-active{background:rgba(255,255,255,.24); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25)}
+
+    .actions{display:flex; align-items:center; gap:10px}
+    .btn{border:0; border-radius:999px; padding:7px 14px; font-weight:700; cursor:pointer}
+    .btn.small{padding:6px 12px; font-size:.92rem}
+    .btn.solid{background:#fff; color:var(--ink-1); box-shadow: var(--shadow)}
+    .btn.outline{background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.6)}
+    .user-pill{
+      display:inline-flex; align-items:center; gap:8px; padding:6px 10px;
+      border-radius:999px; background:rgba(255,255,255,.22); color:#fff; font-weight:700
+    }
+
+    /* HAMBURGER */
+    .burger{display:none; background:transparent; border:0; width:40px; height:40px; border-radius:10px; cursor:pointer}
+    .burger span, .burger::before, .burger::after{
+      content:""; display:block; height:2px; width:22px; margin:5px auto; background:#fff; transition:.2s
+    }
+    .burger[aria-expanded="true"] span{transform:scaleX(0)}
+    .burger[aria-expanded="true"]::before{transform:translateY(7px) rotate(45deg)}
+    .burger[aria-expanded="true"]::after{transform:translateY(-7px) rotate(-45deg)}
+
+    /* MOBILE MENU */
+    .nav-panel{
+      display:none; position:fixed; inset:64px 12px auto; z-index:39;
+      background:var(--glass); backdrop-filter: blur(10px); border-radius:var(--radius);
+      box-shadow: var(--shadow-2); padding:12px;
+    }
+    .nav-panel.open{display:block}
+    .nav-panel .nav{flex-direction:column; align-items:stretch}
+    .nav-panel .nav a{color:var(--ink-1)}
+    .nav-panel .actions{justify-content:space-between}
+
+    /* FLASH + PAGE + FOOTER */
+    .page{padding:28px 0 56px}
+    .flash{display:grid; gap:10px; margin:10px 0 18px}
+    .flash-item{background:#fff; border-radius:12px; padding:10px 14px; box-shadow:var(--shadow)}
+    .footer{border-top:1px solid #e8edf6; margin-top:36px; padding:24px 0; color:var(--ink-3); font-size:.95rem}
+
+    /* RESPONSIVE */
+    @media (max-width: 980px){
+      .nav{display:none}
+      .actions{display:none}
+      .burger{display:inline-block; margin-left:auto}
+      .topbar-inner{gap:10px}
+    }
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="bg">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="logo" href="{{ url_for('index') }}" aria-label="Página inicial">
+        <img class="logo-mark" src="{{ url_for('static', filename='img/logo.svg') }}" alt="" />
+        <span>Adventure of Life</span>
+      </a>
+
+      <!-- NAV DESKTOP -->
+      
+        <div class="nav-wrap">
+          <div class="brand-title" aria-label="Nome do projeto">ADVENTURE OF LIFE</div>
+        </div>
+
+      </div>
+
+      <!-- Hamburguer (mobile) -->
+      <button class="burger" id="navToggle" aria-controls="mobileNav" aria-expanded="false" aria-label="Abrir menu">
+        <span></span>
+      </button>
+    </div>
+
+    <!-- NAV MOBILE (painel) -->
+    <div id="mobileNav" class="nav-panel" hidden>
+      <nav class="nav" role="navigation" aria-label="Menu móvel">
+<a href="{{ url_for('certificado') }}">Certificado</a>
+        <a href="{{ url_for('album') }}">Álbum</a>
+        <a href="{{ url_for('guia') }}">Guia Hipo/Hiper</a>
+        <a href="{{ url_for('index') }}">Início</a>
+        <a href="{{ url_for('aprender') }}">Aprender</a>
+        <a href="{{ url_for('familia') }}">Pais & Professores</a>
+        <a href="{{ url_for('semaforo') }}">Semáforo</a>
+        <a href="{{ url_for('historia') }}">História</a>
+        {% if current_user %}
+          <a href="{{ url_for('controle') }}">Meu Controle</a>
+          <a href="{{ url_for('jogos') }}">Jogos</a>
+          <a href="{{ url_for('relatorio') }}">Relatório</a>
+        {% endif %}
+      </nav>
+      <div class="actions" style="margin-top:10px">
+        {% if current_user %}
+          <span class="user-pill">👤 {{ current_user }}</span>
+          <a class="btn small solid" href="{{ url_for('logout') }}">Sair</a>
+          <button id="btnInstallMobile" class="btn small outline" style="display:none">Instalar App</button>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="btn small outline">Entrar</a>
+          <a class="btn small solid" href="{{ url_for('register') }}">Criar conta</a>
+          <button id="btnInstallMobile" class="btn small outline" style="display:none">Instalar App</button>
+        {% endif %}
+      </div>
+    <div class="topbar-right">
+      <div class="greet" aria-live="polite">Olá{% if current_user %}, {{ current_user }}{% endif %} 👋</div>
+    </div>
+  </div>
+</header>
+
+  <div class="with-sidebar">
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span> Adventure of Life</div>
+    <nav>
+      <a class="{% if request.endpoint=='index' %}active{% endif %}" href="{{ url_for('index') }}">Dashboard</a>
+      <a class="{% if request.endpoint=='jogos' %}active{% endif %}" href="{{ url_for('jogos') }}">Jogos</a>
+      <a class="{% if request.endpoint in ['guia','aprender'] %}active{% endif %}" href="{{ url_for('aprender') }}">Guia Hipo/Hiper</a>
+      <a class="{% if request.endpoint=='album' %}active{% endif %}" href="{{ url_for('album') }}">Álbum</a>
+      <a class="{% if request.endpoint in ['certificado','passaporte'] %}active{% endif %}" href="{{ url_for('certificado') }}">Certificado</a>
+      <a class="{% if request.endpoint=='controle' %}active{% endif %}" href="{{ url_for('controle') }}">Meu Controle</a>
+    </nav>
+  </aside>
+  <main class="main">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for m in messages %}<div class="alert">{{ m }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© {{ site_name }} — Saúde e diversão para aprender sobre diabetes.</p>
+      {% if not current_user %}
+        <p class="muted"><a href="{{ url_for('forgot') }}">Esqueci minha senha</a></p>
+      {% endif %}
+    </div>
+  </footer>
+
+  <script>
+    // Expor utilidade no escopo global como antes
+    window.AOL = {
+      user: "{{ current_user or '' }}",
+      key: function(k){ return (this.user ? ("aol_" + this.user + "_" + k) : ("aol_guest_" + k)); }
+    };
+
+    // Toggle do menu mobile
+    (function(){
+      const btn = document.getElementById('navToggle');
+      const panel = document.getElementById('mobileNav');
+      if(!btn || !panel) return;
+      function setOpen(v){
+        btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+        panel.hidden = !v;
+        panel.classList.toggle('open', v);
+      }
+      let open = false;
+      btn.addEventListener('click', ()=>{
+        open = !open; setOpen(open);
+      });
+      // fecha ao clicar em um link
+      panel.addEventListener('click', (ev)=>{
+        if(ev.target.tagName === 'A'){ open=false; setOpen(false); }
+      });
+    })();
+
+    // Reutilizar lógica de install em 2 botões (desktop e mobile)
+    (function(){
+      const b1 = document.getElementById('btnInstall');
+      const b2 = document.getElementById('btnInstallMobile');
+      window.AOL_installButtons = [b1, b2].filter(Boolean);
+    })();
+  </script>
+
+  <script src="{{ url_for('static', filename='js/gamepad.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/effects.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/install.js') }}"></script>
+  {% block scripts %}{% endblock %}
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/enhance_ui.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+html{color-scheme:light}
+/* ------------------------------------------------------------------
+   Adventure of Life — Design System (UI/UX + CSS Moderno)
+   - Visual: leve, alegre e profissional — “aventura saudável”
+   - Mobile-first, responsivo, acessível, com microinterações
+   - NÃO quebra classes existentes do projeto
+   ------------------------------------------------------------------ */
+
+/* -----------------  Tipografia  ----------------- */
+/* Use uma das opções abaixo:
+   1) Coloque no <head> do base.html:
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+   2) Ou descomente a linha @import abaixo.  */
+/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Nunito:wght@400;700;900&display=swap'); */
+
+/* -----------------  Tokens de Tema (Claro)  ----------------- */
+:root{
+  /* Cores de marca */
+  --blue:   #3AA6FF;  /* principal — energia/água */
+  --green:  #3CCF4E;  /* saúde/planta */
+  --yellow: #FFD23F;  /* destaque/amarelo-suave */
+
+  /* Neutros e superfícies */
+  --ink:   #0f172a;   /* texto principal (alto contraste) */
+  --muted: #64748b;   /* texto secundário */
+  --bg:    #F7FAFF;   /* fundo do app */
+  --card:  #FFFFFF;   /* cartões/painéis */
+  --soft:  #F0F6FF;   /* fundo sutil para heros/áreas suaves */
+  --line:  #E6ECF5;   /* linhas/bordas sutis */
+
+  /* Status */
+  --ok:    #10b981;
+  --warn:  #f59e0b;
+  --err:   #ef4444;
+  --low:   #6366f1;
+
+  /* Sombra e raios */
+  --shadow:   0 10px 30px rgba(17,17,51,0.08);
+  --shadow-2: 0 18px 46px rgba(17,17,51,0.12);
+  --radius:   18px;
+  --radius-sm:12px;
+
+  /* Escalas (rem) */
+  --space-1: .5rem;
+  --space-2: .75rem;
+  --space-3: 1rem;
+  --space-4: 1.25rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Tipografia fluida (clamp) */
+  --font-sans: "Poppins", "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  --fs-hero:   clamp(1.6rem, 1.2rem + 2vw, 2.4rem);
+  --fs-h2:     clamp(1.2rem, 1.05rem + 1vw, 1.6rem);
+  --fs-body:   clamp(.98rem, .92rem + .4vw, 1.05rem);
+
+  /* Acessibilidade */
+  --focus: #11113333; /* outline macio para teclado */
+}
+
+/* -----------------  Tema Escuro (opcional)  ----------------- */
+/* Ative adicionando ao <html>: data-theme="dark"
+   Ou deixe que o SO escolha com prefers-color-scheme. */
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --card:#0f172a; --soft:#0b1530;
+  --ink:#e5e7eb; --muted:#9ca3af; --line:#152238;
+  --shadow:0 12px 32px rgba(0,0,0,.35);
+  --shadow-2:0 24px 60px rgba(0,0,0,.45);
+}
+
+/* -----------------  Reset / Base  ----------------- */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-sans);
+  background:
+    radial-gradient(1100px 700px at -10% -10%, #DFF2FF 0%, rgba(223,242,255,0) 40%),
+    radial-gradient(800px 600px at 110% 8%, #E9FFE8 0%, rgba(233,255,232,0) 35%),
+    var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:var(--fs-body);
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* -----------------  Layout  ----------------- */
+.container{width:100%;max-width:1080px;margin:0 auto;padding:var(--space-3)}
+.page{padding-top:var(--space-3);padding-bottom:var(--space-6)}
+.row{display:flex;gap:var(--space-2)}
+.wrap{flex-wrap:wrap}
+.align{align-items:center}
+.gap8{gap:.5rem}.gap12{gap:.75rem}.gap16{gap:1rem}
+.mt8{margin-top:.5rem}.mt12{margin-top:.75rem}.mt16{margin-top:1rem}
+
+/* -----------------  Cabeçalho / Topbar  ----------------- */
+.topbar{
+  position:sticky;top:0;z-index:50;color:#fff;
+  background:linear-gradient(90deg,var(--blue),var(--green));
+  box-shadow:0 6px 18px rgba(0,0,0,.06);
+  backdrop-filter:saturate(140%) blur(8px);
+}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:1.1rem}
+.logo img{width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
+.nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nav a{color:#fff;font-weight:700;opacity:.95;padding:10px 12px;border-radius:12px}
+.nav a:hover{opacity:1;background:rgba(255,255,255,.12)}
+.user-pill{margin-left:8px;background:#fff;padding:6px 10px;border-radius:999px;color:#1f2937;font-weight:700}
+
+/* -----------------  Hero  ----------------- */
+.hero{
+  background:linear-gradient(180deg,var(--card), var(--soft));
+  padding:clamp(20px, 4vw, 36px);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
+  text-align:center;margin-top:var(--space-3);
+}
+.hero h1{font-size:var(--fs-hero);margin:0 0 8px}
+.hero h1 span{color:var(--blue)}
+.hero p{margin:0 0 var(--space-3);color:#334}
+.hero.mini{display:flex;align-items:center;gap:14px;text-align:left}
+.hero-icon{width:56px;height:56px}
+
+/* -----------------  Painéis & Cards  ----------------- */
+.panel{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:var(--space-3);border:1px solid var(--line);
+}
+.panel.mini{padding:var(--space-2)}
+
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;
+  transition:transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-2)}
+.card-img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#ecfeff}
+.card-body{padding:12px}
+.card h3{margin:0}
+.card p{margin:0 0 8px;color:#334}
+
+/* -----------------  Botões  ----------------- */
+.btn{
+  background:var(--yellow);color:#222;border:none;border-radius:999px;
+  padding:12px 20px;font-weight:800;cursor:pointer;
+  box-shadow:var(--shadow);display:inline-block;line-height:1;
+  transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);filter:saturate(105%)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn.small{padding:8px 12px;font-size:.95rem}
+.btn-outline{background:#fff;border:2px dashed var(--blue);color:var(--ink)}
+.btn.success{background:var(--green);color:#064e3b}
+
+/* -----------------  Grades / Responsividade  ----------------- */
+.grid{display:grid;gap:16px;margin-top:16px}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){ .grid.four{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:860px){ .grid.two{grid-template-columns:1fr} }
+@media (max-width:520px){ .grid{grid-template-columns:1fr} }
+.home-cards .card img{height:140px}
+.learn .card img{height:160px;object-fit:cover}
+
+/* -----------------  Formulários  ----------------- */
+.form label{display:block;margin-top:8px;font-weight:700}
+.form input[type="number"],
+.form input[type="date"],
+.form select,
+.form textarea{
+  width:100%;padding:10px;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;
+  transition:border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.form textarea{resize:vertical}
+input,select,textarea{font-size:1rem}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 4px rgba(58,166,255,.15);
+  outline:0;
+}
+.input-lg{max-width:170px}
+
+/* Widget “Registrar agora” */
+.control-quick .row{display:flex;align-items:center;gap:10px;margin:10px 0}
+.control-quick label{min-width:180px;font-weight:700}
+.muted{color:var(--muted);font-size:.92rem}
+
+/* Moods (carinhas) */
+.moods{display:flex;gap:8px;margin:6px 0 10px}
+.mood{
+  font-size:24px;line-height:1;border:2px solid #e2e8f0;background:#fff;
+  border-radius:12px;padding:8px 12px;cursor:pointer;
+  transition:transform .1s ease, box-shadow .1s ease, border-color .1s ease;
+}
+.mood:hover{transform:translateY(-1px)}
+.mood.active{border-color:var(--blue);box-shadow:var(--shadow)}
+
+/* Badges & indicadores */
+.badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #e5e7eb;border-radius:999px;padding:6px 12px;font-weight:800}
+.badge.big{font-size:1.05rem}
+.status-pill{display:inline-block;margin-left:10px;padding:6px 10px;border-radius:999px;font-weight:800;background:#f1f5f9}
+.pill-good{background:#e6ffed;color:#065f46;border:2px solid var(--ok)}
+.pill-mid{background:#fff7ed;color:#92400e;border:2px solid var(--warn)}
+.pill-high{background:#fef2f2;color:#991b1b;border:2px solid var(--err)}
+.pill-low{background:#eef2ff;color:#3730a3;border:2px solid var(--low)}
+
+/* Tabelas */
+.table-wrap{overflow:auto;border-radius:12px;border:1px solid var(--line)}
+.table{width:100%;border-collapse:separate;border-spacing:0 8px}
+.table th,.table td{padding:10px;background:var(--card)}
+.table th{background:#f1f5f9;text-align:left;color:#334}
+.table tr td:first-child,.table tr th:first-child{border-top-left-radius:12px;border-bottom-left-radius:12px}
+.table tr td:last-child,.table tr th:last-child{border-top-right-radius:12px;border-bottom-right-radius:12px}
+
+/* Rodapé */
+.footer{padding:24px 0;margin-top:24px;text-align:center;color:#456}
+
+/* Flash / mensagens */
+.flash{margin:12px 0;display:grid;gap:8px}
+.flash-item{background:#ecfeff;border:2px solid #22d3ee;color:#155e75;padding:8px 12px;border-radius:12px}
+
+/* -----------------  Jogos — Prato do Herói  ----------------- */
+.game-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.items{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;border:1px solid var(--line)}
+.item-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{
+  background:#fff;border-radius:var(--radius-sm);padding:8px;display:flex;align-items:center;gap:8px;
+  border:2px solid transparent;cursor:grab;transition:border-color .12s ease, transform .12s ease;
+}
+.item:active{cursor:grabbing}
+.item img{width:56px;height:56px;object-fit:contain}
+.item:hover{border-color:var(--yellow);transform:translateY(-1px)}
+.plate-area{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;border:1px solid var(--line)}
+.plate-drop{position:relative;min-height:280px;display:flex;align-items:center;justify-content:center;background:#f9fcff;border:2px dashed #cde;border-radius:var(--radius)}
+.plate-img{opacity:.35;width:80%;max-width:420px}
+.plate-items{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px;padding:24px}
+.plate-chip{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #dbe;border-radius:999px;padding:6px 10px;box-shadow:var(--shadow)}
+.plate-chip .remove{border:none;background:var(--blue);color:#fff;border-radius:999px;padding:2px 8px;font-weight:800;cursor:pointer}
+.actions{display:flex;gap:8px;margin-top:12px}
+.feedback{margin-top:8px;font-weight:700}
+.feedback.ok{color:#137a27}.feedback.err{color:#b71c1c}
+.hint{margin-top:16px;color:#456}
+
+/* -----------------  Jogos — Quiz  ----------------- */
+.quiz-wrap{display:grid;grid-template-columns:1fr 260px;gap:16px;margin-top:16px}
+.quiz-card{min-height:260px}
+.quiz-progress{font-weight:700;color:#345}
+.quiz-options{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.quiz-option{
+  background:#fff;border:2px solid #dde;border-radius:12px;padding:10px;cursor:pointer;text-align:left;
+  transition:border-color .12s, transform .12s, background-color .12s;
+}
+.quiz-option:hover{border-color:var(--yellow);transform:translateY(-1px)}
+.quiz-option.selected{border-color:var(--blue)}
+.quiz-option.correct{border-color:#26a269;background:#e7f8ea}
+.quiz-option.incorrect{border-color:#c01c28;background:#fdeaea}
+.quiz-actions{margin-top:12px}
+
+/* -----------------  Câmera — vitória  ----------------- */
+.cam-wrap{position:relative;background:#000;border-radius:16px;overflow:hidden;max-width:560px;border:1px solid var(--line)}
+.cam-wrap video{display:block;width:100%;height:auto}
+.cam-wrap .overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-photo{display:flex;justify-content:center}
+.hero-photo img{max-width:240px;max-height:240px;border-radius:16px;border:4px solid #e5e7eb;background:#fff}
+
+/* -----------------  Caça ao Açúcar  ----------------- */
+.caca-hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.caca-hud .badge{background:#fff;border:2px solid #e5e7eb;border-radius:999px;padding:6px 12px;font-weight:700}
+.caca-area{background:linear-gradient(180deg,#f5fbff,#eef7ff);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
+.caca-area canvas{display:block;width:100%;height:auto}
+.caca-msg{margin-top:10px;font-weight:800}
+
+/* -----------------  Chips favoritos + switches  ----------------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:2px solid #e5e7eb;border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:var(--shadow)}
+.chip:hover{transform:translateY(-1px)}
+.switch{display:inline-flex;align-items:center;gap:8px}
+.switch input{transform:scale(1.2)}
+
+/* -----------------  Rotulômetro  ----------------- */
+.rotulo-area{background:linear-gradient(180deg,#f5fbff,#eef7ff);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.rotulo-area canvas{display:block;width:100%;height:auto}
+
+/* -----------------  Conquistas / Figurinhas  ----------------- */
+.achievements .badge{margin:4px 6px}
+.badge.got{border-color:gold;background:linear-gradient(180deg,#fff7cc,#fff)}
+.badge .star{color:#f59e0b;margin-right:4px}
+.stickers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.sticker{background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:10px;text-align:center}
+.sticker.on{outline:3px solid var(--blue)}
+
+/* -----------------  Impressão  ----------------- */
+@media print{
+  .topbar, .footer, .flash, .print-only-note { display:none !important; }
+  .panel, .card{ box-shadow:none !important; border:1px solid #e5e7eb; }
+  body { background:#fff; }
+}
+/* ===== Guia (A4) ===== */
+.guia .a4-header{text-align:center;margin-bottom:12px}
+.guia-grid{
+  display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:10px
+}
+.guia-card{
+  border:1px solid var(--line); border-radius:16px; padding:14px; background:#fff; box-shadow:var(--shadow)
+}
+.guia-card.hipo{background:linear-gradient(180deg,#eef2ff,#f8fafc)}
+.guia-card.hiper{background:linear-gradient(180deg,#fff1f2,#fff)}
+.guia-tips{margin-top:12px}
+
+/* ===== Álbum ===== */
+.sticker.locked{filter:grayscale(1) opacity(.6)}
+.sticker img{width:96px;height:96px;margin:0 auto}
+
+
+/* Brand title in topbar */
+.brand-title{
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: .5px;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+@media (max-width: 980px){
+  .brand-title{ font-size: 22px; }
+}
+
+
+/* Larger logo in topbar */
+.logo-mark{ width: 80px; height: 80px; }
+@media (max-width: 980px){
+  .logo-mark{ width: 80px; height: 80px; }
+}
+
+
+:root{ --dash-card: var(--card, #fff); --dash-border: var(--line, #e6eef6); }
+
+
+/* === FlapGlic — Fullscreen canvas === */
+.fg-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: linear-gradient(180deg, #dff6ff, #eaf8ff 45%, #cde9ff 100%);
+}
+#flapCanvas {
+  display:block;
+  width: 100vw;
+  height: 100vh;
+}

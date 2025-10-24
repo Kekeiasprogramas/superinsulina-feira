@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SuperInsulina — Jogo da Memória</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/tablet.css">
+  <link rel="stylesheet" href="../static/css/theme_pro.css">
+  <style>body{ background:#0b1220; color:#e8f1ff; }.panel{ background:#101a2a; }</style>
+</head>
+<body>
+  <section class="hero mini">
+    <img src="../static/img/icons/insulina.svg" alt="" class="hero-icon">
+    <div>
+      <h1>SuperInsulina — Memória 🧠✨</h1>
+      <p class="muted">Vire as cartas e encontre os pares antes do tempo acabar.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="row gap12 c-wrap" style="align-items:center; justify-content:space-between;">
+      <div class="row gap12 c-wrap" style="align-items:center;">
+        <div class="badge">Tempo: <strong id="mmTime">60s</strong></div>
+        <div class="badge">Pares: <strong id="mmPairs">0/8</strong></div>
+        <div class="badge">Melhor: <strong id="mmBest">--</strong></div>
+      </div>
+      <div class="row gap8">
+        <button id="mmRestart" class="btn">Recomeçar</button>
+        <label class="badge" style="display:flex; gap:.4rem; align-items:center;">
+          <input id="mmStudy" type="checkbox"> Modo estudo
+        </label>
+      </div>
+    </div>
+    <style>
+      .memory-grid{display:grid;grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));gap: 12px;margin-top: 14px;}
+      .memory-card{position:relative;aspect-ratio: 1/1;border-radius: 14px;border:1px solid rgba(0,0,0,.08);background: linear-gradient(135deg, #eef3ff, #e8efff);box-shadow: 0 8px 24px rgba(0,0,0,.08);display:flex; align-items:center; justify-content:center;cursor:pointer;transition: transform .18s ease;overflow:hidden;}
+      .memory-card:focus{ outline: 3px solid rgba(98,210,255,.65); outline-offset:2px; }
+      .memory-card:hover{ transform: translateY(-2px); }
+      .memory-card .front, .memory-card .back{position:absolute; inset:0;display:flex; align-items:center; justify-content:center;transition: opacity .18s ease;}
+      .memory-card .front{background: radial-gradient(120px 80px at 50% -20%, #fff, #eef3ff);color:#1b2a4b; font-weight:700; font-size: 1.15rem;}
+      .memory-card .back{ opacity:0; } .memory-card.open .back{ opacity:1; } .memory-card.open .front{ opacity:0; }
+      .memory-card.match{ box-shadow: 0 0 0 3px rgba(34,197,94,.35) inset; }
+      .memory-card img{ width:72%; height:72%; object-fit:contain; }
+      @media (min-width: 768px){ .memory-grid{ grid-template-columns: repeat(4, 1fr); } }
+    </style>
+    <div class="memory-grid" id="mmGrid" aria-label="Tabuleiro do jogo da memória"></div>
+  </section>
+  <script src="../static/js/superinsulina.js"></script>
+</body>
+</html>

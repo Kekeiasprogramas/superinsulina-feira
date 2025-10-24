@@ -1,0 +1,35 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E6F7FF"></stop><stop offset="1" stop-color="#E9FFE8"></stop>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset dy="6"></feOffset><feGaussianBlur stdDeviation="14"></feGaussianBlur><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0.25  0 0 0 0 0.45  0 0 0 0.15 0"></feColorMatrix><feBlend in2="SourceGraphic"></feBlend>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"></rect>
+  <g filter="url(#sh)" transform="translate(340,120)">
+    <rect x="0" y="0" width="520" height="380" rx="22" fill="#fff" stroke="#e5e7eb" stroke-width="10"></rect>
+    <rect x="190" y="-40" width="140" height="40" rx="20" fill="#2AA9FF"></rect>
+    <rect x="60" y="70" width="400" height="18" rx="9" fill="#e5e7eb"></rect>
+    <rect x="60" y="110" width="280" height="18" rx="9" fill="#e5e7eb"></rect>
+    <g transform="translate(60,160)">
+      <circle cx="30" cy="26" r="22" fill="#22c55e"></circle><text x="24" y="34" font-size="22">😊</text>
+      <circle cx="100" cy="26" r="22" fill="#facc15"></circle><text x="94" y="34" font-size="22">🙂</text>
+      <circle cx="170" cy="26" r="22" fill="#fbbf24"></circle><text x="162" y="34" font-size="22">😴</text>
+      <circle cx="240" cy="26" r="22" fill="#fda4af"></circle><text x="234" y="34" font-size="22">🙁</text>
+    </g>
+    <g transform="translate(60,230)">
+      <rect x="0" y="0" width="200" height="90" rx="14" fill="#ecfeff" stroke="#bae6fd"></rect>
+      <text x="18" y="36" font-family="Segoe UI, Roboto" font-size="22" fill="#0f172a">Glicose</text>
+      <text x="18" y="68" font-family="Segoe UI, Roboto" font-size="28" font-weight="700" fill="#0f172a">95 mg/dL</text>
+      <path d="M160 22c16 12 28 12 44 0" stroke="#2AA9FF" stroke-width="5" stroke-linecap="round"></path>
+      <circle cx="160" cy="12" r="4" fill="#2AA9FF"></circle><circle cx="204" cy="12" r="4" fill="#2AA9FF"></circle>
+    </g>
+    <g transform="translate(300,230)">
+      <path d="M40 0c22 0 40 18 40 40s-18 40-40 40S0 62 0 40 18 0 40 0z" fill="#ef4444"></path>
+      <path d="M40 16c12 0 22 10 22 22S52 60 40 60 18 50 18 38 28 16 40 16z" fill="#fff" opacity=".9"></path>
+    </g>
+  </g>
+  <text x="600" y="590" text-anchor="middle" font-family="Segoe UI, Roboto" font-size="40" fill="#0f172a">Meu Controle</text>
+</svg>

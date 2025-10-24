@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="420" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">O que é diabetes</title>
+  <desc id="d">Glicose no sangue (gotas) indo em direção a uma célula.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7FAFF"/>
+      <stop offset="1" stop-color="#ECF7FF"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6F3FF"/>
+      <stop offset="1" stop-color="#CFE7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="24" fill="url(#bg)"/>
+  <!-- vaso "sangue" estilizado em azul claro para combinar com paleta -->
+  <g transform="translate(40,100)">
+    <rect width="520" height="220" rx="26" fill="url(#tube)" stroke="#B9D9FF" stroke-width="3"/>
+    <!-- bolinhas de glicose -->
+    <g fill="#FFD23F">
+      <circle cx="50" cy="70" r="10"/>
+      <circle cx="120" cy="110" r="8"/>
+      <circle cx="210" cy="60" r="9"/>
+      <circle cx="300" cy="140" r="10"/>
+      <circle cx="390" cy="90" r="7"/>
+      <circle cx="450" cy="160" r="9"/>
+      <circle cx="170" cy="155" r="7"/>
+      <circle cx="260" cy="105" r="6.5"/>
+    </g>
+  </g>
+  <!-- seta para célula -->
+  <path d="M560 210h70" stroke="#3AA6FF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M622 210l-16-10 0 20z" fill="#3AA6FF"/>
+  <!-- célula -->
+  <g transform="translate(640,95)">
+    <circle cx="80" cy="115" r="90" fill="#E9FBEF" stroke="#AEE7BF" stroke-width="4"/>
+    <circle cx="80" cy="115" r="46" fill="#3CCF4E" opacity=".12"/>
+    <circle cx="80" cy="115" r="8" fill="#3CCF4E"/>
+  </g>
+</svg>

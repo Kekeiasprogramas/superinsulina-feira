@@ -1,0 +1,388 @@
+{% extends "base.html" %}
+{% block title %}Pais & Professores{% endblock %}
+
+{% block content %}
+
+<!-- HERO MINI -->
+<section class="hero mini">
+  <img src="{{ url_for('static', filename='img/icon_familia.svg') }}" alt="" class="hero-icon" loading="lazy">
+  <div>
+    <h1>Pais & Professores <span aria-hidden="true">👨‍👩‍👧‍👦🏫</span></h1>
+    <p class="muted">Dicas práticas para apoiar a criança — com leveza, rotina e brincadeiras.</p>
+  </div>
+</section>
+
+<!-- PLANO RÁPIDO DA SEMANA -->
+<section class="panel">
+  <h2>Plano rápido da semana <span aria-hidden="true">🗓️✨</span></h2>
+  <p class="muted mini">Defina combinados simples. O plano é salvo apenas neste dispositivo.</p>
+
+  <div class="grid two plan-grid">
+    <!-- Coluna: combinados -->
+    <div class="panel mini">
+      <h3>Combinados do dia</h3>
+      <div class="row align gap12">
+        <label class="switch"><input id="fp_agua" type="checkbox"> <span>Levar garrafinha de água 💧</span></label>
+      </div>
+      <div class="row align gap12 mt8">
+        <label class="switch"><input id="fp_lanche" type="checkbox"> <span>Lanche colorido (semáforo verde) 🟢</span></label>
+      </div>
+      <div class="row align gap12 mt8">
+        <label class="switch"><input id="fp_sono" type="checkbox"> <span>Dormir no horário 😴</span></label>
+      </div>
+      <div class="row align gap12 mt8">
+        <label class="switch"><input id="fp_mov" type="checkbox"> <span>Brincar/mexer o corpo ⚽</span></label>
+      </div>
+      <div class="row align gap12 mt8">
+        <label class="switch"><input id="fp_med" type="checkbox"> <span>Tomar/Aplicar medicação conforme plano ⏱️</span></label>
+      </div>
+      <div class="row mt8">
+        <label>Horário de medicação</label>
+        <input id="fp_med_time" type="time" class="input-lg">
+      </div>
+    </div>
+
+    <!-- Coluna: contatos & recados (versão avançada) -->
+    <div class="panel mini">
+      <h3>Contatos & recados</h3>
+
+      <!-- Campo oculto para manter compatibilidade com o salvamento existente -->
+      <input type="hidden" id="fp_contato">
+
+      <div class="form two-cols">
+        <div class="field">
+          <label for="fp_nome">Contato principal</label>
+          <input id="fp_nome" type="text" placeholder="Nome completo">
+        </div>
+
+        <div class="field">
+          <label for="fp_phone">Telefone (WhatsApp)</label>
+          <input id="fp_phone" type="tel" inputmode="tel" maxlength="16" placeholder="(00) 00000-0000">
+        </div>
+
+        <div class="field">
+          <label for="fp_rel">Relação</label>
+          <select id="fp_rel">
+            <option value="">Selecione…</option>
+            <option>Mãe</option>
+            <option>Pai</option>
+            <option>Responsável</option>
+            <option>Professor(a)</option>
+            <option>Coordenação</option>
+            <option>Outro</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="fp_obs">Observações importantes</label>
+          <textarea id="fp_obs" rows="5" maxlength="300" placeholder="Ex.: Guardar insulina na geladeira da copa; avisar quando a criança parecer cansada; etc."></textarea>
+          <div class="row between mini muted">
+            <div class="chips mini" id="obsChips">
+              <button type="button" class="chip">Hidratar com água 💧</button>
+              <button type="button" class="chip">Lanche semáforo 🟢</button>
+              <button type="button" class="chip">Avisar cansaço 😴</button>
+              <button type="button" class="chip">Evitar ultraprocessados</button>
+            </div>
+            <span id="obsCount">0/300</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row gap12 mt12">
+        <button id="btnSavePlan" class="btn">Salvar</button>
+        <button id="btnPrintPlan" class="btn outline">Imprimir</button>
+        <button id="btnWhats" class="btn small">WhatsApp</button>
+        <span id="familyStatus" class="status-pill"></span>
+      </div>
+      <p id="familySavedAt" class="mini muted mt8"></p>
+    </div>
+  </div>
+</section>
+
+<!-- IDEIAS DE LANCHE (SEMÁFORO) -->
+<section class="panel">
+  <h2>Lanche semáforo (ideias) <span aria-hidden="true">🟢🟡🔴</span></h2>
+  <div class="grid two">
+    <div class="panel mini">
+      <h3 class="mini">🟢 Verde (pode sempre)</h3>
+      <div class="chips">
+        <span class="chip">Frutas frescas 🍎🍌</span>
+        <span class="chip">Castanhas/Amendoim sem sal 🥜</span>
+        <span class="chip">Iogurte natural 🥛</span>
+        <span class="chip">Pão integral + queijo 🥖🧀</span>
+        <span class="chip">Cenoura/pepino em palitos 🥕🥒</span>
+      </div>
+    </div>
+    <div class="panel mini">
+      <h3 class="mini">🟡 Amarelo (às vezes)</h3>
+      <div class="chips">
+        <span class="chip">Bolo simples</span>
+        <span class="chip">Suco 100% fruta</span>
+        <span class="chip">Biscoito integral</span>
+      </div>
+      <h3 class="mini mt12">🔴 Vermelho (evitar)</h3>
+      <div class="chips">
+        <span class="chip">Refrigerante</span>
+        <span class="chip">Doces/ultraprocessados</span>
+        <span class="chip">Biscoito recheado</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice panel mini mt12">
+    <strong>3 sugestões rápidas de lanche verde:</strong>
+    <ul class="mini">
+      <li>Fruta + iogurte natural + água</li>
+      <li>Pão integral com queijo + tomate cereja + água</li>
+      <li>Castanhas + uva/maçã + água</li>
+    </ul>
+  </div>
+</section>
+
+<!-- COMO CONVERSAR / NA ESCOLA -->
+<section class="grid two">
+  <div class="panel">
+    <h2>Como conversar com a criança <span aria-hidden="true">🧭</span></h2>
+    <ul class="tips-list">
+      <li><strong>Fale de energia:</strong> “A comida vira energia, a insulina é a chave que ajuda a energia entrar.”</li>
+      <li><strong>Trate com leveza:</strong> evite “proibido”; use “melhor escolha para hoje”.</li>
+      <li><strong>Combine metas simples:</strong> água, prato colorido, brincar e dormir bem.</li>
+      <li><strong>Inclua a criança:</strong> peça ajuda para montar o lanche e conferir os horários.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>Na escola <span aria-hidden="true">🏫</span></h2>
+    <ul class="tips-list">
+      <li><strong>Referência de adulto:</strong> quem a criança procura se não estiver bem?</li>
+      <li><strong>Local seguro para insumos:</strong> onde ficam medidor/insulina/lanche extra.</li>
+      <li><strong>Contato rápido:</strong> telefone do responsável e do posto/UBS.</li>
+      <li><strong>Respeito & privacidade:</strong> conversar sem expor a criança ou rotulá-la.</li>
+    </ul>
+    <div class="chips mini">
+      <a class="chip" href="{{ url_for('guia') }}">Guia Hipo/Hiper (imprimir)</a>
+      <a class="chip" href="{{ url_for('rotulometro') }}">Rotulômetro</a>
+    </div>
+  </div>
+</section>
+
+<!-- SINAIS (RESUMO) -->
+<section class="panel">
+  <h2>Sinais de atenção — resumo</h2>
+  <div class="grid two">
+    <div class="panel mini">
+      <h3>Hipoglicemia (baixa) <span class="status-pill pill-low">baixa</span></h3>
+      <ul class="mini">
+        <li>Tremedeira, suor frio, tontura, fome, sonolência.</li>
+        <li><strong>Ação:</strong> 15 g de carboidrato de ação rápida (ex.: suco), aguarde 15 min e reavalie.</li>
+      </ul>
+    </div>
+    <div class="panel mini">
+      <h3>Hiperglicemia (alta) <span class="status-pill pill-high">alta</span></h3>
+      <ul class="mini">
+        <li>Muita sede, urinar bastante, cansaço, visão embaçada.</li>
+        <li><strong>Ação:</strong> água, revisar alimentação/horários e seguir plano da equipe de saúde.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PERGUNTAS RÁPIDAS -->
+<section class="panel">
+  <h2>Perguntas rápidas</h2>
+  <details class="faq">
+    <summary>“Pode comer doce?”</summary>
+    <div class="muted">De forma planejada e com orientação, dá para encaixar eventualmente. No dia a dia, prefira o <strong>verde</strong> do semáforo.</div>
+  </details>
+  <details class="faq">
+    <summary>“Como elogiar sem pressionar?”</summary>
+    <div class="muted">Valorize o esforço: “Você se organizou muito bem hoje”, “Que lanche colorido!”. Evite rótulos.</div>
+  </details>
+  <details class="faq">
+    <summary>“Ficou resfriada(o). E agora?”</summary>
+    <div class="muted">Hidrate, observe sinais e siga o plano combinado com a equipe de saúde. Se algo preocupar, procure atendimento.</div>
+  </details>
+</section>
+
+<!-- MATERIAIS PARA IMPRIMIR -->
+<section class="panel mini">
+  <h2>Materiais para imprimir</h2>
+  <div class="chips">
+    <a class="chip" href="{{ url_for('passaporte') }}">Passaporte do Herói</a>
+    <a class="chip" href="{{ url_for('certificado') }}">Certificado</a>
+    <a class="chip" href="{{ url_for('guia') }}">Guia Hipo/Hiper</a>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // ========= Plano da família (localStorage) =========
+  (function(){
+    const KEY = 'aol_family_plan';
+    const el = (id)=> document.getElementById(id);
+
+    function load(){
+      const def = {agua:false, lanche:false, sono:false, mov:false, med:false, med_time:'', contato:'', obs:'', savedAt:''};
+      try { return Object.assign(def, JSON.parse(localStorage.getItem(KEY)||'{}')); } catch(e){ return def; }
+    }
+    function save(v){
+      v.savedAt = new Date().toLocaleString('pt-BR');
+      localStorage.setItem(KEY, JSON.stringify(v));
+      el('familyStatus').className = 'status-pill pill-good';
+      el('familyStatus').textContent = 'Plano salvo';
+      el('familySavedAt').textContent = 'Última atualização: ' + v.savedAt;
+    }
+
+    function render(v){
+      el('fp_agua').checked   = !!v.agua;
+      el('fp_lanche').checked = !!v.lanche;
+      el('fp_sono').checked   = !!v.sono;
+      el('fp_mov').checked    = !!v.mov;
+      el('fp_med').checked    = !!v.med;
+      el('fp_med_time').value = v.med_time || '';
+      el('fp_contato').value  = v.contato || '';
+      el('fp_obs').value      = v.obs || '';
+      if(v.savedAt){
+        el('familyStatus').className = 'status-pill pill-good';
+        el('familyStatus').textContent = 'Plano salvo';
+        el('familySavedAt').textContent = 'Última atualização: ' + v.savedAt;
+      }
+    }
+
+    const data = load(); render(data);
+
+    el('btnSavePlan').addEventListener('click', ()=>{
+      save({
+        agua: el('fp_agua').checked,
+        lanche: el('fp_lanche').checked,
+        sono: el('fp_sono').checked,
+        mov: el('fp_mov').checked,
+        med: el('fp_med').checked,
+        med_time: el('fp_med_time').value,
+        contato: el('fp_contato').value.trim(),
+        obs: el('fp_obs').value.trim(),
+        savedAt: ''
+      });
+    });
+
+    el('btnPrintPlan').addEventListener('click', ()=> window.print());
+  })();
+</script>
+
+<!-- -------- Enhancer da seção Contatos & recados (compatível com o IIFE acima) -------- -->
+<script>
+(function(){
+  const $ = (id)=> document.getElementById(id);
+  const nome   = $('fp_nome');
+  const phone  = $('fp_phone');
+  const rel    = $('fp_rel');
+  const contatoHidden = $('fp_contato');   // usado pelo salvamento
+  const obs    = $('fp_obs');
+  const obsCount = $('obsCount');
+  const chipsWrap = $('obsChips');
+
+  // Máscara simples de telefone (00) 00000-0000
+  function maskPhone(v){
+    v = (v||'').replace(/\D/g,'').slice(0,11);
+    if (v.length > 6)  return `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+    if (v.length > 2)  return `(${v.slice(0,2)}) ${v.slice(2)}`;
+    if (v.length > 0)  return `(${v}`;
+    return '';
+  }
+  function digitsPhone(){ return (phone.value||'').replace(/\D/g,''); }
+
+  // Monta string compacta no campo oculto (compatível com seu salvamento)
+  function composeContato(){
+    const n = (nome.value||'').trim();
+    const p = (phone.value||'').trim();
+    const r = (rel.value||'').trim();
+    const parts = [];
+    if (n) parts.push(n);
+    if (p) parts.push(`tel: ${p}`);
+    if (r) parts.push(`rel: ${r}`);
+    contatoHidden.value = parts.join(' • ');
+  }
+
+  // Ao carregar, tenta decodificar string antiga para os novos campos
+  function parseContatoString(){
+    const s = (contatoHidden.value||'').trim();
+    if (!s) return;
+    const mPhone = s.match(/tel:\s*([()\d\s-]+)/i);
+    const mRel   = s.match(/rel:\s*([^\n•]+)/i);
+    const nameOnly = s.split('•')[0]?.trim() || '';
+    if (nameOnly) nome.value = nameOnly.replace(/^(Nome|Contato principal)\s*:\s*/i,'');
+    if (mPhone) phone.value = maskPhone(mPhone[1]);
+    if (mRel)   rel.value = mRel[1].trim();
+  }
+
+  // Auto-resize + contador do textarea
+  function autosize(){
+    obs.style.height = 'auto';
+    obs.style.height = Math.min(obs.scrollHeight, 280) + 'px';
+    obsCount.textContent = `${obs.value.length}/${obs.getAttribute('maxlength')}`;
+  }
+
+  // Chips que inserem texto pronto
+  function setupChips(){
+    if (!chipsWrap) return;
+    chipsWrap.querySelectorAll('.chip').forEach(ch=>{
+      ch.addEventListener('click', ()=>{
+        const t = ch.textContent.trim();
+        const sep = obs.value && !obs.value.endsWith('\n') ? '\n' : '';
+        obs.value = (obs.value + sep + '• ' + t).trim();
+        autosize();
+      });
+    });
+  }
+
+  // WhatsApp com mensagem padrão
+  function openWhats(){
+    const dd = digitsPhone();
+    if (dd.length < 10) { alert('Informe um telefone válido.'); return; }
+    const msg =
+`Olá! Aqui é ${ (nome.value||'').trim() }.
+Combinados do dia:
+• Água, lanche verde, brincar e dormir bem.
+• Observações: ${ (obs.value||'-').trim() }`;
+    const url = `https://wa.me/55${dd}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  // Eventos
+  phone.addEventListener('input', (e)=>{ e.target.value = maskPhone(e.target.value); composeContato(); });
+  nome.addEventListener('input', composeContato);
+  rel.addEventListener('change', composeContato);
+  obs.addEventListener('input', autosize);
+  document.getElementById('btnWhats')?.addEventListener('click', openWhats);
+
+  // Sincroniza antes de salvar (o listener do salvar já existe)
+  document.getElementById('btnSavePlan')?.addEventListener('click', composeContato, {capture:true});
+
+  // Inicialização
+  parseContatoString(); composeContato(); autosize(); setupChips();
+})();
+</script>
+
+<!-- estilos locais (suaves, não quebram o restante) -->
+<style>
+  .tips-list{padding-left:18px}
+  .tips-list li{margin-bottom:6px}
+  .plan-grid .switch input{transform:scale(1.15)}
+  .faq{margin:8px 0}
+  .faq summary{cursor:pointer;font-weight:700}
+
+  /* Contatos & recados – layout */
+  .form.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form.two-cols .full{grid-column:1 / -1}
+  .field label{display:block;font-weight:700;margin-bottom:6px}
+  .field input, .field select, .field textarea{
+    width:100%;padding:10px 12px;border:2px solid #e2e8f0;border-radius:12px;background:#f8fafc;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:#3AA6FF;background:#fff}
+  .row.between{display:flex;justify-content:space-between;align-items:center}
+  #obsCount{font-variant-numeric:tabular-nums}
+  @media (max-width:860px){ .form.two-cols{grid-template-columns:1fr} }
+</style>
+{% endblock %}

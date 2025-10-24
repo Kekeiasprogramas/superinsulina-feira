@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Aprender{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="flex row gap">
+    <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" class="logo-mark" style="width:48px;height:48px">
+    <div>
+      <h1>Aprender 📘✨</h1>
+      <p class="muted">Explicações simples, figuras e exemplos para entender diabetes, insulina e hábitos saudáveis.</p>
+    </div>
+  </div>
+</section>
+
+<div class="card">
+  <h3>Figuras e exemplos</h3>
+  <p class="muted">Arraste lateralmente para ver mais</p>
+  <div class="learn-rail" id="learnRail" role="list"></div>
+</div>
+
+<div class="modal" id="learnModal" aria-hidden="true" aria-label="Leitor Aprender">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <strong id="lmTitle">Título</strong>
+      <button class="btn" id="lmClose">Fechar</button>
+    </div>
+    <div class="modal-body">
+      <div class="img" id="lmImgWrap"><img id="lmImg" alt="Figura ilustrativa"></div>
+      <div class="text">
+        <p id="lmText"></p>
+        <audio id="lmAudio" controls style="margin-top:12px; width:100%" aria-label="Áudio explicativo"></audio>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn icon" id="lmPrev">◀ Anterior</button>
+      <button class="btn icon" id="lmNext">Próximo ▶</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/aprender.js') }}"></script>
+{% endblock %}

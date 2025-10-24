@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Esqueci a senha{% endblock %}
+{% block content %}
+<h1>Esqueci a senha</h1>
+<div class="panel">
+  <form method="post" class="form small">
+    <label>Usuário</label>
+    <input name="username" autocomplete="username" required>
+    <button class="btn" type="submit">Continuar</button>
+  </form>
+</div>
+{% endblock %}

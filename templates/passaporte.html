@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Passaporte do Herói{% endblock %}
+{% block content %}
+<div class="hero mini">
+  <img src="{{ url_for('static', filename='img/icon_historia.svg') }}" alt="" class="hero-icon">
+  <div>
+    <h1>Passaporte do Herói</h1>
+    <p class="muted">Complete as estações e ganhe carimbos. Pronto para imprimir em A4!</p>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="row wrap gap12 align">
+    <label for="passNome"><strong>Nome do Herói:</strong></label>
+    <input id="passNome" class="input-lg" placeholder="Digite seu nome">
+    <button id="btnSaveNome" class="btn small">Salvar</button>
+    <button id="btnPrintPass" class="btn small outline">Imprimir</button>
+  </div>
+
+  <div class="a4 passaporte">
+    <header class="a4-header">
+      <h2>Passaporte da Aventura Saudável</h2>
+      <p>Marque suas conquistas nas estações!</p>
+    </header>
+
+    <div class="pass-grid">
+      <div class="stamp" data-key="controle">
+        <h3>Meu Controle</h3>
+        <p>Humor + glicose registrada</p>
+        <div class="stamp-mark">Aguardando</div>
+      </div>
+      <div class="stamp" data-key="prato">
+        <h3>Prato do Herói</h3>
+        <p>Montou o prato certo</p>
+        <div class="stamp-mark">Aguardando</div>
+      </div>
+      <div class="stamp" data-key="semaforo">
+        <h3>Semáforo</h3>
+        <p>Lanche equilibrado</p>
+        <div class="stamp-mark">Aguardando</div>
+      </div>
+      <div class="stamp" data-key="quiz">
+        <h3>Quiz Relâmpago</h3>
+        <p>Acertou o desafio</p>
+        <div class="stamp-mark">Aguardando</div>
+      </div>
+    </div>
+
+    <footer class="a4-footer">
+      <div class="a4-name">Herói: <span id="passNomeOut">—</span></div>
+      <div class="a4-date">Data: <span id="passDateOut">—</span></div>
+      <div class="a4-sign">Assinatura:</div>
+    </footer>
+  </div>
+
+  <small class="muted print-only-note">Dica: use papel A4 na impressão.</small>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/passaporte.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,10 @@
+<svg width="800" height="480" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="480" fill="#e0f2fe"></rect>
+  <g>
+    <circle cx="400" cy="220" r="110" fill="#fff"></circle>
+    <path d="M360 250c40 30 80 30 120 0" stroke="#2AA9FF" stroke-width="8" stroke-linecap="round"></path>
+    <circle cx="370" cy="200" r="12" fill="#2AA9FF"></circle><circle cx="430" cy="200" r="12" fill="#2AA9FF"></circle>
+    <path d="M400 330 l-40 40 h80 z" fill="#f59e0b"></path>
+  </g>
+  <text x="400" y="420" text-anchor="middle" font-size="26" font-family="Segoe UI, Roboto" fill="#0f172a">Você é o herói da sua saúde!</text>
+</svg>

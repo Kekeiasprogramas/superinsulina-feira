@@ -1,0 +1,10 @@
+<svg width="800" height="480" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="480" fill="#f0fdf4"></rect>
+  <rect x="240" y="140" width="180" height="200" rx="14" fill="#fff" stroke="#e5e7eb" stroke-width="8"></rect>
+  <rect x="460" y="160" width="180" height="160" rx="14" fill="#fff" stroke="#e5e7eb" stroke-width="8"></rect>
+  <path d="M380 190 L440 230" stroke="#2AA9FF" stroke-width="10" stroke-linecap="round"></path>
+  <circle cx="320" cy="240" r="18" fill="#fecaca"></circle>
+  <rect x="365" y="210" width="18" height="60" rx="4" fill="#2AA9FF"></rect>
+  <circle cx="374" cy="276" r="12" fill="#2AA9FF"></circle>
+  <text x="400" y="430" text-anchor="middle" font-size="26" font-family="Segoe UI, Roboto" fill="#0f172a">Insulina é a chave que abre a “portinha”</text>
+</svg>

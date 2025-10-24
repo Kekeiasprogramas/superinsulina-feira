@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Meu Controle{% endblock %}
+{% block content %}
+<h1>Meu Controle</h1>
+<p>Marque como está se sentindo, anote sua glicose e acompanhe seu progresso. Você pode ganhar estrelinhas cuidando direitinho! <span class="muted">App educativo — não substitui orientação médica.</span></p>
+
+<div class="panel">
+  <div class="grid two">
+    <div>
+      <h2>Registrar</h2>
+
+      <!-- Medir em 1 Toque -->
+      <div class="panel mini">
+        <h3>Medir em 1 Toque</h3>
+        <div class="row" style="gap:10px;flex-wrap:wrap">
+          <div id="quickVals" class="chips"></div>
+          <button id="btnEditQuick" class="btn small outline">Editar</button>
+          <label class="switch">
+            <input type="checkbox" id="qvAuto">
+            <span>Salvar automaticamente</span>
+          </label>
+        </div>
+        <p class="muted">Toque em um valor para preencher (e, se quiser, salvar automaticamente).</p>
+      </div>
+
+      <div class="form">
+        <label>Data</label>
+        <input id="dt" type="date">
+
+        <label>Como estou me sentindo</label>
+        <div class="moods" id="moods">
+          <button class="mood" data-mood="feliz" title="Feliz 😊">😊</button>
+          <button class="mood" data-mood="ok" title="Ok 🙂">🙂</button>
+          <button class="mood" data-mood="cansado" title="Cansado 😴">😴</button>
+          <button class="mood" data-mood="triste" title="Tristinho 🙁">🙁</button>
+        </div>
+
+        <label>Tipo de medição</label>
+        <select id="tipo">
+          <option value="jejum">Jejum</option>
+          <option value="pos">Após refeição (2h)</option>
+        </select>
+
+        <label>Glicose (mg/dL)</label>
+<div class="row wrap gap8 align">
+  <input id="valor" type="number" min="20" max="600" placeholder="Ex: 95" class="input-lg">
+  <button class="btn outline" id="btnMic">🎤 Ditado</button>
+  <small class="muted">Fale “noventa e cinco”, “cento e cinco” ou “95”.</small>
+</div>
+
+        <label>Observação (opcional)</label>
+        <textarea id="obs" rows="3" placeholder="Ex.: Dormi tarde, brinquei muito, lanche saudável..."></textarea>
+
+        <div class="row" style="gap:10px;margin-top:10px">
+          <button class="btn" id="btnSalvar">Salvar</button>
+          <button class="btn outline" id="btnExport">Exportar CSV</button>
+          <a class="btn outline" href="{{ url_for('relatorio') }}" target="_blank">Abrir Relatório</a>
+          <span id="status" class="status-pill"></span>
+        </div>
+      </div>
+
+      <!-- Timer Pós 2h -->
+      <div class="panel mini">
+        <h3>Timer Pós 2h</h3>
+        <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">
+          <div class="badge">⏱️ <span id="timerRead">02:00:00</span></div>
+          <button class="btn" id="btnStartTimer">Iniciar</button>
+          <button class="btn outline" id="btnStopTimer">Parar</button>
+          <button class="btn outline" id="btnICS">Adicionar ao calendário</button>
+        </div>
+        <p class="muted">Inicie ao terminar a refeição. Quando o tempo acabar, o app avisa para medir.</p>
+      </div>
+
+    </div>
+
+    <div>
+      <h2>Últimos registros</h2>
+      <div class="table-wrap">
+        <table class="table" id="tbl">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Humor</th>
+              <th>Tipo</th>
+              <th>Glicose</th>
+              <th>Classificação</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="panel mini">
+        <h3>Conquistas</h3>
+        <div id="achv" class="achievements"></div>
+      </div>
+
+      <div class="panel mini">
+        <h3>Álbum de Figurinhas</h3>
+        <div id="album" class="stickers-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Gráfico e streak -->
+<div class="panel">
+  <h3>Evolução da glicose (últimos 14 registros)</h3>
+  <canvas id="chart" height="160"></canvas>
+  <div class="streak">🔥 Streak de dias “Boa”: <span id="streakVal">0</span></div>
+</div>
+
+<div class="panel notice">
+  <strong>Aviso:</strong> As faixas de glicose aqui são simplificadas para fins educativos (feira de ciências). Para decisões clínicas, siga as orientações de profissionais de saúde.
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/controle.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <div class="topbar">
+    <div class="title">Visão Geral</div>
+    <div class="pill badge rainbow">+6% vs semana passada</div>
+  </div>
+
+  <section class="grid" style="margin-top:16px;">
+    <div class="card" style="grid-column: span 7;">
+      <h3>Jogos na semana</h3>
+      <p class="muted">Total de sessões (linha com área)</p>
+      <div class="canvas-wrap mt"><canvas id="chartGames" width="720" height="160"></canvas></div>
+      <div class="legend"></div>
+    </div>
+
+    <div class="card" style="grid-column: span 5;">
+      <h3>Sessões por jogo</h3>
+      <p class="muted">Barras empilhadas</p>
+      <div class="canvas-wrap mt"><canvas id="chartStacked" width="480" height="160"></canvas></div>
+      <div class="legend"></div>
+    </div>
+
+    <div class="card" style="grid-column: span 4;">
+      <h3>Proporção de sessões</h3>
+      <div class="canvas-wrap mt" style="max-width:260px"><canvas id="chartDonut" width="260" height="160"></canvas></div>
+      <div class="legend"></div>
+    </div>
+
+    <div class="card" style="grid-column: span 8;">
+      <h3>Progresso</h3>
+      <ul class="muted">
+        <li>Caça ao Açúcar — revisão visual concluída</li>
+        <li>SuperInsulina — engine refeita e estável</li>
+        <li>Prato do Herói — removido do menu</li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

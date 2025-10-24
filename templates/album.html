@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Álbum de Figurinhas{% endblock %}
+{% block content %}
+<div class="hero mini">
+  <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" class="hero-icon">
+  <div>
+    <h1>Álbum de Figurinhas</h1>
+    <p class="muted">Ganhe figurinhas por conquistas e missões do dia. Tudo salvo no seu dispositivo.</p>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="row wrap gap12 align">
+    <div class="badge">Total: <span id="stkCount">0</span>/8</div>
+    <button id="btnResetDia" class="btn small outline">Reset missões de hoje</button>
+  </div>
+
+  <div class="stickers-grid" id="stickersGrid" aria-live="polite">
+    <!-- Preenchido via JS -->
+  </div>
+</section>
+
+<section class="panel mini">
+  <h2>Missões do Dia</h2>
+  <p class="muted">Marque o que você conseguiu hoje. Ao finalizar, clique <strong>Concluir</strong> para ganhar a figurinha.</p>
+
+  <div class="grid two">
+    <div class="panel mini">
+      <div class="row align gap12">
+        <label class="switch">
+          <input type="checkbox" id="mAgua"> <span>Beber água</span>
+        </label>
+      </div>
+      <div class="row align gap12 mt8">
+        <label class="switch">
+          <input type="checkbox" id="mSono"> <span>Dormir bem</span>
+        </label>
+      </div>
+      <div class="row align gap12 mt8">
+        <label class="switch">
+          <input type="checkbox" id="mBrinc"> <span>Brincar/Movimentar</span>
+        </label>
+      </div>
+      <div class="row align gap12 mt8">
+        <label class="switch">
+          <input type="checkbox" id="mFruta"> <span>Frutas/Legumes</span>
+        </label>
+      </div>
+      <div class="row gap12 mt12">
+        <button id="btnConcluir" class="btn">Concluir</button>
+        <span id="missaoMsg" class="muted"></span>
+      </div>
+    </div>
+
+    <div class="panel mini">
+      <h3>Conquistas Automáticas</h3>
+      <ul class="muted">
+        <li>Meu Controle → ao registrar “Boa” + humor</li>
+        <li>Prato do Herói → montar prato correto</li>
+        <li>Quiz Relâmpago → finalizar o quiz</li>
+        <li>Semáforo → montar lanche verde</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/album.js') }}"></script>
+{% endblock %}

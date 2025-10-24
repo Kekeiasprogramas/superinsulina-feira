@@ -1,0 +1,10 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="675" fill="#E6F7FF"></rect>
+  <text x="600" y="130" font-size="72" text-anchor="middle" font-family="Segoe UI, Roboto" fill="#0f172a">Quiz Relâmpago</text>
+  <g transform="translate(350,220)">
+    <rect x="0" y="0" width="500" height="260" rx="18" fill="#fff" stroke="#e5e7eb" stroke-width="10"></rect>
+    <rect x="20" y="40" width="460" height="40" rx="10" fill="#dbeafe"></rect>
+    <rect x="20" y="100" width="460" height="40" rx="10" fill="#dcfce7"></rect>
+    <rect x="20" y="160" width="460" height="40" rx="10" fill="#fee2e2"></rect>
+  </g>
+</svg>

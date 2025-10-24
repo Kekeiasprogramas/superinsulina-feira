@@ -1,0 +1,17 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E6F7FF"></stop><stop offset="1" stop-color="#E9FFE8"></stop></linearGradient>
+    <filter id="sh4" x="-20%" y="-20%" width="140%" height="140%"><feOffset dy="6"></feOffset><feGaussianBlur stdDeviation="14"></feGaussianBlur><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0.25  0 0 0 0 0.45  0 0 0 0.15 0"></feColorMatrix><feBlend in2="SourceGraphic"></feBlend></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg4)"></rect>
+  <g filter="url(#sh4)" transform="translate(360,170)">
+    <rect x="0" y="0" width="480" height="260" rx="36" fill="#fff" stroke="#e5e7eb" stroke-width="10"></rect>
+    <rect x="40" y="70" width="400" height="120" rx="40" fill="#e2e8f0"></rect>
+    <circle cx="120" cy="130" r="18" fill="#ef4444"></circle>
+    <circle cx="170" cy="130" r="18" fill="#22c55e"></circle>
+    <circle cx="330" cy="110" r="14" fill="#60a5fa"></circle>
+    <circle cx="360" cy="140" r="14" fill="#f59e0b"></circle>
+    <polygon points="240,48 256,84 296,88 268,114 276,152 240,132 204,152 212,114 184,88 224,84" fill="#f59e0b"></polygon>
+  </g>
+  <text x="600" y="590" text-anchor="middle" font-family="Segoe UI, Roboto" font-size="40" fill="#0f172a">Jogos</text>
+</svg>

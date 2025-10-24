@@ -1,0 +1,18 @@
+<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="180" rx="28" fill="url(#g)"></rect>
+  <g filter="url(#s)">
+    <circle cx="90" cy="82" r="34" fill="#fff"></circle>
+    <path d="M78 92c10 8 18 8 28 0" stroke="#2AA9FF" stroke-width="6" stroke-linecap="round"></path>
+    <circle cx="78" cy="78" r="5" fill="#2AA9FF"></circle>
+    <circle cx="102" cy="78" r="5" fill="#2AA9FF"></circle>
+  </g>
+  <path d="M42 132c24-18 72-18 96 0" stroke="#2ecc71" stroke-width="8" stroke-linecap="round"></path>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CFF1FF"></stop><stop offset="1" stop-color="#E7FFE8"></stop>
+    </linearGradient>
+    <filter id="s" x="36" y="40" width="108" height="108" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feOffset dy="4"></feOffset><feGaussianBlur stdDeviation="8"></feGaussianBlur><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.2 0 0 0 0 0.4 0 0 0 0.2 0"></feColorMatrix><feBlend in2="SourceGraphic" mode="normal"></feBlend>
+    </filter>
+  </defs>
+</svg>

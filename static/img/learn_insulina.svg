@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="420" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">Como funciona a insulina</title>
+  <desc id="d">Uma chave dourada abrindo a porta de uma célula para a glicose entrar.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7FAFF"/>
+      <stop offset="1" stop-color="#ECF7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="24" fill="url(#bg)"/>
+  <!-- célula com "porta" -->
+  <g transform="translate(440,70)">
+    <circle cx="140" cy="140" r="120" fill="#E9FBEF" stroke="#AEE7BF" stroke-width="4"/>
+    <rect x="128" y="70" width="24" height="90" rx="6" fill="#3AA6FF"/>
+    <circle cx="140" cy="140" r="56" fill="#3CCF4E" opacity=".12"/>
+  </g>
+  <!-- chave (insulina) -->
+  <g transform="translate(120,180)">
+    <circle cx="60" cy="30" r="26" fill="#FFD23F" stroke="#E9B81C" stroke-width="4"/>
+    <rect x="86" y="26" width="170" height="8" rx="4" fill="#FFD23F" stroke="#E9B81C" stroke-width="4"/>
+    <rect x="172" y="18" width="16" height="24" rx="3" fill="#FFD23F" stroke="#E9B81C" stroke-width="4"/>
+    <rect x="196" y="18" width="16" height="24" rx="3" fill="#FFD23F" stroke="#E9B81C" stroke-width="4"/>
+  </g>
+  <!-- pequenas partículas de glicose indo para a célula -->
+  <g fill="#FFD23F" opacity=".95">
+    <circle cx="360" cy="210" r="6"/>
+    <circle cx="380" cy="190" r="5"/>
+    <circle cx="400" cy="220" r="5.5"/>
+  </g>
+</svg>

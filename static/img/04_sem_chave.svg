@@ -1,0 +1,9 @@
+<svg width="800" height="480" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="480" fill="#fff7ed"></rect>
+  <line x1="100" y1="240" x2="700" y2="240" stroke="#fed7aa" stroke-width="10"></line>
+  <circle cx="260" cy="240" r="22" fill="#fecaca"></circle>
+  <circle cx="340" cy="240" r="22" fill="#fecaca"></circle>
+  <circle cx="420" cy="240" r="22" fill="#fecaca"></circle>
+  <circle cx="500" cy="240" r="22" fill="#fecaca"></circle>
+  <text x="400" y="420" text-anchor="middle" font-size="26" font-family="Segoe UI, Roboto" fill="#0f172a">Sem chave, a glicose fica presa no sangue</text>
+</svg>

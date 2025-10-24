@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Jogos{% endblock %}
+{% block content %}
+<h1>Escolha um Jogo</h1>
+
+<div class="grid four">
+<a class="card hover" href="{{ url_for('jogo_caca') }}">
+    <img class="card-img" src="{{ url_for('static', filename='img/card_caca.svg') }}" alt="Caça ao Açúcar">
+    <div class="card-body">
+      <h3>Caça ao Açúcar</h3>
+      <p>Toque nos alimentos com açúcar escondido no tempo. Ganha quem acha mais!</p>
+    </div>
+  </a>
+  <a class="card hover" href="{{ url_for('jogo_superinsulina') }}">
+    <img class="card-img" src="{{ url_for('static', filename='img/card_superinsulina.svg') }}" alt="SuperInsulina">
+    <div class="card-body">
+      <h3>SuperInsulina</h3>
+      <p>Agora é um <strong>Jogo da Memória</strong>! Encontre os pares mais rápido possível.</p>
+    </div>
+<!-- dentro da grade de Jogos -->
+<a class="card" href="{{ url_for('jogo_flapglic') }}">
+  <img src="{{ url_for('static', filename='img/icon_flapglic.svg') }}" alt="FlapGlic">
+  <div class="card-body">
+    <h3>FlapGlic</h3>
+    <p>Versão do Flappy Bird com a gotinha de insulina. Desvie dos tubos de açúcar!</p>
+  </div>
+</a>
+
+
+  </a>
+  <a class="card hover" href="{{ url_for('jogo_quiz') }}">
+    <img class="card-img" src="{{ url_for('static', filename='img/card_quiz.svg') }}" alt="Quiz Relâmpago">
+    <div class="card-body">
+      <h3>Quiz Relâmpago</h3>
+      <p>10 perguntas rápidas e divertidas sobre alimentação e diabetes.</p>
+    </div>
+  </a>
+</div>
+
+<section class="panel">
+  <h2>Suas Conquistas</h2>
+  <div id="achievements" class="achievements"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  let armed=false;document.addEventListener('click',async()=>{if(armed)return;armed=true;effects.fullscreen();await effects.keepAwake();},{once:true});
+  function getStars(){return JSON.parse(localStorage.getItem(AOL.key('stars'))||'{}');}
+  function renderStars(){
+    const stars = getStars(); const container = document.getElementById('achievements'); container.innerHTML='';
+    const entries=[{key:'controle',label:'Meu Controle'},{key:'quiz',label:'Quiz Relâmpago'},{key:'caca',label:'Caça ao Açúcar'},{key:'superinsulina',label:'SuperInsulina'}];
+    entries.forEach(e=>{const has=!!stars[e.key];const div=document.createElement('div');div.className='badge '+(has?'got':'');div.innerHTML=`<span class="star">★</span> ${e.label}`;container.appendChild(div);});
+  } renderStars();
+</script>
+{% endblock %}

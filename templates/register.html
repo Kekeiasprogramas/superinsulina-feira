@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Criar conta{% endblock %}
+{% block content %}
+<h1>Criar conta</h1>
+<div class="panel">
+  <form method="post" class="form small">
+    <label>Usuário</label>
+    <input name="username" autocomplete="username" required>
+
+    <label>Senha</label>
+    <input name="password" type="password" autocomplete="new-password" required>
+
+    <label>Confirmar senha</label>
+    <input name="confirm" type="password" autocomplete="new-password" required>
+
+    <label>Pergunta secreta (ex.: "Nome do meu pet?")</label>
+    <input name="question" required>
+
+    <label>Resposta secreta</label>
+    <input name="answer" type="password" required>
+
+    <button class="btn" type="submit">Cadastrar</button>
+    <a class="btn outline" href="{{ url_for('login') }}">Já tenho conta</a>
+  </form>
+</div>
+{% endblock %}

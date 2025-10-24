@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Redefinir senha{% endblock %}
+{% block content %}
+<h1>Redefinir senha</h1>
+<div class="panel">
+  <form method="post" class="form small">
+    <label>Pergunta secreta</label>
+    <div class="muted">{{ question }}</div>
+
+    <label>Resposta secreta</label>
+    <input name="answer" type="password" required>
+
+    <label>Nova senha</label>
+    <input name="newpass" type="password" required>
+
+    <label>Confirmar nova senha</label>
+    <input name="confirm" type="password" required>
+
+    <button class="btn" type="submit">Redefinir</button>
+  </form>
+</div>
+{% endblock %}

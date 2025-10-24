@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Caça ao Açúcar
+
+
+
+<style id=":root--caca-theme">
+  :root {
+    --caca-bg: #0b1220;
+    --caca-card: #101a2a;
+    --caca-card-2: #0f1b2e;
+    --caca-item: #16273d;
+    --caca-sugar: #2a3658;
+    --caca-text: #e8f1ff;
+    --caca-muted: #b8c7e8;
+    --caca-accent: #62d2ff;
+    --caca-accent-2: #a78bfa;
+    --caca-good: #22c55e;
+    --caca-bad: #ef4444;
+    --caca-shadow: rgba(0,0,0,.35);
+  }
+  body { background: radial-gradient(1200px 700px at 50% -10%, #0e1830 0%, #0b1220 50%, #0b1220 100%); }
+  .panel, .panel.mini { background: var(--caca-card); color: var(--caca-text); box-shadow: 0 12px 30px var(--caca-shadow); }
+  h1, h2, h3 { color: var(--caca-text); text-shadow: 0 2px 16px rgba(98,210,255,.25); letter-spacing: .5px; }
+  .badge { background: linear-gradient(135deg, rgba(98,210,255,.12), rgba(167,139,250,.12)); border: 1px solid rgba(255,255,255,.08); color: var(--caca-text); }
+  .btn { background: linear-gradient(135deg, var(--caca-accent), var(--caca-accent-2)); color: #0b1020; border: none; box-shadow: 0 10px 24px rgba(98,210,255,.25); }
+  .btn.outline { background: transparent; color: var(--caca-text); border: 1px solid rgba(255,255,255,.2); }
+  canvas#caca { border-radius: 24px; box-shadow: 0 18px 40px var(--caca-shadow); }
+  /* Tablet layout */
+  @media (min-width: 768px) {
+    .caca-hud { display: grid; grid-template-columns: repeat(5, max-content) 1fr; gap: 12px 16px; align-items: center; }
+    .badge { font-size: 1.15rem; padding: .5rem .75rem; border-radius: 999px; }
+    .btn { font-size: 1.1rem; padding: .7rem 1.2rem; border-radius: 999px; }
+    canvas#caca { width: 100%; max-width: 980px; height: auto; }
+  }
+  @media (min-width: 1024px) {
+    .badge { font-size: 1.2rem; }
+    .btn { font-size: 1.15rem; }
+  }
+</style>
+
+{% endblock %}
+{% block content %}
+<h1>Caça ao Açúcar</h1>
+<p>Toque nos alimentos com açúcar escondido antes que o tempo acabe! Acerte o suficiente para ganhar a ⭐.</p>
+
+<div class="panel">
+  <div class="caca-hud">
+    <div class="badge">⏱️ Tempo: <span id="hudTime">60</span>s</div>
+    <div class="badge">🎯 Alvos: <span id="hudTargets">0</span>/<span id="hudNeed">0</span></div>
+    <div class="badge">✅ Acertos: <span id="hudHits">0</span></div>
+    <div class="badge">❌ Erros: <span id="hudMiss">0</span></div>
+    <button id="btnStart" class="btn large primary" style="display:none">>Jogar</button>
+    <button id="btnRestart" class="btn outline" style="display:none">Jogar de novo</button>
+  </div>
+
+  <div class="caca-area">
+    <canvas id="caca" width="900" height="520"></canvas>
+  </div>
+
+  <div id="cacaMsg" class="caca-msg"></div>
+</div>
+
+
+<div class="panel mini" id="cacaControls">
+  <div style="display:flex; gap:.5rem; flex-wrap:wrap; align-items:center;">
+    <label style="display:flex; align-items:center; gap:.4rem;">
+      <input id="studyToggle" type="checkbox"> Modo estudo (sem tempo)
+    </label>
+    <button id="btnShowRanking" class="btn outline">Ranking</button>
+  </div>
+</div>
+
+<!-- Ranking Modal -->
+<div id="rankingModal" class="panel" style="display:none; position:fixed; inset:10% 10%; z-index:1000; overflow:auto;">
+  <h3>Ranking local</h3>
+  <p class="muted">As melhores pontuações ficam salvas neste dispositivo.</p>
+  <div id="rankingList"></div>
+  <div style="margin-top:1rem; display:flex; gap:.5rem;">
+    <button id="btnCloseRanking" class="btn">Fechar</button>
+    <button id="btnClearRanking" class="btn outline">Limpar ranking</button>
+  </div>
+</div>
+<style>
+  #rankingModal { background: var(--caca-card, #101a2a); color: var(--caca-text, #e8f1ff); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.45); padding: 1rem 1.2rem; }
+  #rankingList .row { display:grid; grid-template-columns: 3rem 1fr 8rem 12rem; gap:.5rem; padding:.4rem .2rem; border-bottom:1px solid rgba(255,255,255,.08); }
+  #rankingList .head { font-weight: 700; opacity:.9; }
+  #rankingList .row:nth-child(even){ background: rgba(255,255,255,.03); }
+</style>
+
+<div class="panel mini">
+  <h3>Dica</h3>
+  <p class="muted">Alguns alimentos parecem saudáveis, mas têm açúcar escondido. Fique de olho! Este jogo é educativo — não substitui orientação profissional.</p>
+</div>
+
+
+
+<script>
+  (function(){
+    const overlay = document.getElementById('startOverlay');
+    const btnOverlay = document.getElementById('btnPlayOverlay');
+    const btnStart = document.getElementById('btnStart');
+    function start(){
+      overlay.style.display = 'none';
+      // re-dispatch click to existing start button (keeps game logic unchanged)
+      if (window.cacaStart) window.cacaStart(); else if (btnStart) btnStart.click();
+    }
+    btnOverlay.addEventListener('click', start);
+    overlay.addEventListener('click', function(e){ if(e.target===overlay){ start(); } });
+  })();
+</script>
+
+{% endblock %}
+
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/caca.js') }}"></script>
+<script>
+  // manter tela ativa enquanto joga
+  effects.keepAwake();
+</script>
+
+
+
+<script>
+  (function(){
+    const overlay = document.getElementById('startOverlay');
+    const btnOverlay = document.getElementById('btnPlayOverlay');
+    const btnStart = document.getElementById('btnStart');
+    function start(){
+      overlay.style.display = 'none';
+      // re-dispatch click to existing start button (keeps game logic unchanged)
+      if (window.cacaStart) window.cacaStart(); else if (btnStart) btnStart.click();
+    }
+    btnOverlay.addEventListener('click', start);
+    overlay.addEventListener('click', function(e){ if(e.target===overlay){ start(); } });
+  })();
+</script>
+
+{% endblock %}

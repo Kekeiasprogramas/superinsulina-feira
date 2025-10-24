@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}FlapGlic{% endblock %}
+
+{% block content %}
+<section class="hero mini">
+  <img src="{{ url_for('static', filename='img/icon_flapglic.svg') }}" alt="" class="hero-icon" loading="lazy">
+  <div>
+    <h1>FlapGlic <span aria-hidden="true">💧🪽</span></h1>
+    <p class="muted">Toque/Barra de espaço/Enter (ou botão A do controle) para bater as asinhas e passar pelos “tubos de açúcar”.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <style>
+    /* Fullscreen game canvas */
+    .hero.mini{display:none}
+    #fgWrap{position:fixed; inset:0; margin:0; padding:0; border:none; background:linear-gradient(#c7f0ff,#eaf7ff);}
+    #fgWrap .canvas-wrap{border:none}
+    #flapCanvas{width:100vw; height:100vh; outline:none; display:block;}
+    #fgOverlay{position:fixed; inset:0; display:flex; align-items:center; justify-content:center;}
+  </style>
+  <div class="row wrap gap12">
+    <div class="badge">Pontuação: <strong id="fgScore">0</strong></div>
+    <div class="badge">Recorde: <strong id="fgBest">0</strong></div>
+    <button id="fgBtnStart" class="btn">Começar</button>
+    <button id="fgBtnPause" class="btn outline">Pausar</button>
+    <button id="fgBtnFull" class="btn outline">Tela cheia</button>
+  </div>
+
+  <div class="canvas-wrap mt12" id="fgWrap" class="fg-fullscreen">
+    <!-- tabindex deixa o canvas focável para capturar teclas sem afetar a página -->
+    <canvas id="flapCanvas" width="400" height="600" tabindex="0"></canvas>
+
+    <!-- overlay -->
+    <div id="fgOverlay" class="overlay center">
+      <div class="overlay-card">
+        <h3 id="fgTitle">Pronto?</h3>
+        <p id="fgSub">Toque ou pressione <strong>Espaço/Enter</strong> para bater as asinhas!</p>
+        <button id="fgBtnRestart" class="btn">Jogar</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="mini muted mt8">Dica: mantenha um ritmo constante. Passou por 10 tubos? Ganha <strong>estrelinha</strong> ⭐ local.</p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/flapglic.js') }}"></script>
+
+<style>
+  .canvas-wrap{position:relative;background:linear-gradient(180deg,#bff0ff,#eafff2);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  #flapCanvas{display:block;width:100%;height:auto;outline:none}
+  .overlay{position:absolute;inset:0;pointer-events:none}
+  .overlay.center{display:flex;align-items:center;justify-content:center}
+  .overlay-card{pointer-events:auto;background:#ffffffdd;border:2px solid #e5e7eb;border-radius:16px;box-shadow:var(--shadow);padding:16px 20px;text-align:center;backdrop-filter:saturate(1.2) blur(2px)}
+  .hidden{display:none}
+  /* trava o scroll do body durante a jogatina */
+  body.no-scroll{overflow:hidden}
+</style>
+{% endblock %}

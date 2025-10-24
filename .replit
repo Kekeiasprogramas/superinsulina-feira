@@ -1,0 +1,7 @@
+run = "python run.py"
+
+[unitTest]
+language = "python3"
+
+[env]
+PYTHONUNBUFFERED = "1"

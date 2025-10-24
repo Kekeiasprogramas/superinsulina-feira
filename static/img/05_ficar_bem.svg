@@ -1,0 +1,17 @@
+<svg width="800" height="480" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E6F7FF"></stop><stop offset="1" stop-color="#E9FFE8"></stop></linearGradient></defs>
+  <rect width="800" height="480" fill="url(#gg)"></rect>
+  <g transform="translate(120,160)">
+    <circle cx="0" cy="0" r="40" fill="#4ade80"></circle><text x="0" y="8" font-size="20" text-anchor="middle">🥦</text>
+  </g>
+  <g transform="translate(260,160)">
+    <circle cx="0" cy="0" r="40" fill="#60a5fa"></circle><text x="0" y="8" font-size="20" text-anchor="middle">💧</text>
+  </g>
+  <g transform="translate(400,160)">
+    <circle cx="0" cy="0" r="40" fill="#fbbf24"></circle><text x="0" y="8" font-size="20" text-anchor="middle">😴</text>
+  </g>
+  <g transform="translate(540,160)">
+    <circle cx="0" cy="0" r="40" fill="#22c55e"></circle><text x="0" y="8" font-size="20" text-anchor="middle">🤸</text>
+  </g>
+  <text x="400" y="420" text-anchor="middle" font-size="26" font-family="Segoe UI, Roboto" fill="#0f172a">Comida colorida, água, brincadeiras e bom sono</text>
+</svg>

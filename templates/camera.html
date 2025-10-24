@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Câmera da Vitória{% endblock %}
+{% block content %}
+<h1>Câmera da Vitória</h1>
+<p>Tire uma foto para colocar no seu relatório! <span class="muted">Peça ajuda de um adulto para permitir a câmera.</span></p>
+
+<div class="panel">
+  <div class="grid two">
+    <div>
+      <div class="cam-wrap">
+        <video id="preview" playsinline autoplay muted></video>
+        <canvas id="frame" class="overlay"></canvas>
+      </div>
+      <div class="row" style="gap:10px;margin-top:10px">
+        <button class="btn" id="btnShot">Tirar Foto</button>
+        <button class="btn outline" id="btnSwitch">Trocar Câmera</button>
+        <button class="btn outline" id="btnStop">Parar</button>
+      </div>
+    </div>
+    <div>
+      <h3>Resultado</h3>
+      <canvas id="result" width="512" height="512" style="background:#f3f4f6;border-radius:12px"></canvas>
+      <div class="row" style="gap:10px;margin-top:10px">
+        <button class="btn" id="btnSave">Salvar no meu perfil</button>
+        <button class="btn outline" id="btnClear">Apagar Foto</button>
+        <a class="btn outline" href="{{ url_for('relatorio') }}" target="_blank">Abrir Relatório</a>
+      </div>
+      <small class="muted">A foto fica guardada somente neste dispositivo (LocalStorage do seu usuário).</small>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+<script>
+  // mantém tela ativa durante uso da câmera
+  effects.keepAwake();
+</script>
+{% endblock %}

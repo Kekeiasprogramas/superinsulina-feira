@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Prato do Herói{% endblock %}
+{% block content %}
+<h1>Prato do Herói</h1>
+<p>Arraste 1 proteína, 1 vegetal e 1 carboidrato para o prato. Equilíbrio é tudo!</p>
+
+<div class="game-wrap">
+  <section class="items">
+    <h2>Alimentos</h2>
+    <div class="item-list">
+      <!-- Proteínas -->
+      <div class="item" draggable="true" data-type="proteina" data-name="Frango">
+        <img src="{{ url_for('static', filename='img/prot_frango.svg') }}" alt="Frango">
+        <span>Frango (P)</span>
+      </div>
+      <div class="item" draggable="true" data-type="proteina" data-name="Ovo">
+        <img src="{{ url_for('static', filename='img/prot_ovo.svg') }}" alt="Ovo">
+        <span>Ovo (P)</span>
+      </div>
+
+      <!-- Vegetais -->
+      <div class="item" draggable="true" data-type="vegetal" data-name="Brócolis">
+        <img src="{{ url_for('static', filename='img/veg_brocolis.svg') }}" alt="Brócolis">
+        <span>Brócolis (V)</span>
+      </div>
+      <div class="item" draggable="true" data-type="vegetal" data-name="Cenoura">
+        <img src="{{ url_for('static', filename='img/veg_cenoura.svg') }}" alt="Cenoura">
+        <span>Cenoura (V)</span>
+      </div>
+
+      <!-- Carboidratos -->
+      <div class="item" draggable="true" data-type="carbo" data-name="Arroz">
+        <img src="{{ url_for('static', filename='img/carb_arroz.svg') }}" alt="Arroz">
+        <span>Arroz (C)</span>
+      </div>
+      <div class="item" draggable="true" data-type="carbo" data-name="Batata">
+        <img src="{{ url_for('static', filename='img/carb_batata.svg') }}" alt="Batata">
+        <span>Batata (C)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="plate-area" id="plate-area">
+    <h2>Seu Prato</h2><button id="btnMusic" class="btn ghost" style="margin-left:8px">🎵 Música</button>
+    <div class="plate-drop" id="dropzone">
+      <img class="plate-img" src="{{ url_for('static', filename='img/prato.svg') }}" alt="Prato" />
+      <div id="plate-items" class="plate-items"></div>
+    </div>
+    <div class="actions">
+      <button id="btn-validar" class="btn">Validar prato</button>
+      <button id="btn-limpar" class="btn btn-outline">Limpar</button>
+    </div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+  </section>
+</div>
+
+<div class="hint">
+  <p><strong>Dica:</strong> Use o joystick (botão A para ação) ou teclado (WASD/Setas, Espaço/Enter) para reforçar a interação.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Pré-carrega sons
+  window.SOUNDS = {
+    click: new Audio("{{ url_for('static', filename='audio/click.mp3') }}"),
+    certo: new Audio("{{ url_for('static', filename='audio/certo.mp3') }}"),
+    erro:  new Audio("{{ url_for('static', filename='audio/erro.mp3') }}"),
+  };
+</script>
+<script src="{{ url_for('static', filename='js/prato.js') }}"></script>
+{% endblock %}

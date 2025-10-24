@@ -1,0 +1,11 @@
+<svg width="1200" height="675" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="675" fill="#E9FFE8"></rect>
+  <text x="600" y="120" font-size="72" text-anchor="middle" font-family="Segoe UI, Roboto" fill="#0f172a">Caça ao Açúcar</text>
+  <g transform="translate(220,200)">
+    <rect x="0" y="0" width="760" height="300" rx="18" fill="#fff" stroke="#e5e7eb" stroke-width="10"></rect>
+    <circle cx="110" cy="80" r="36" fill="#ffdce0"></circle>
+    <circle cx="260" cy="180" r="36" fill="#ffdce0"></circle>
+    <circle cx="430" cy="100" r="36" fill="#ffdce0"></circle>
+    <circle cx="600" cy="190" r="36" fill="#ffdce0"></circle>
+  </g>
+</svg>

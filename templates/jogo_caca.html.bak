@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Caça ao Açúcar{% endblock %}
+{% block content %}
+<h1>Caça ao Açúcar</h1>
+<p>Toque nos alimentos com açúcar escondido antes que o tempo acabe! Acerte o suficiente para ganhar a ⭐.</p>
+
+<div class="panel">
+  <div class="caca-hud">
+    <div class="badge">⏱️ Tempo: <span id="hudTime">60</span>s</div>
+    <div class="badge">🎯 Alvos: <span id="hudTargets">0</span>/<span id="hudNeed">0</span></div>
+    <div class="badge">✅ Acertos: <span id="hudHits">0</span></div>
+    <div class="badge">❌ Erros: <span id="hudMiss">0</span></div>
+    <button id="btnStart" class="btn">Começar</button>
+    <button id="btnRestart" class="btn outline" style="display:none">Jogar de novo</button>
+  </div>
+
+  <div class="caca-area">
+    <canvas id="caca" width="900" height="520"></canvas>
+  </div>
+
+  <div id="cacaMsg" class="caca-msg"></div>
+</div>
+
+<div class="panel mini">
+  <h3>Dica</h3>
+  <p class="muted">Alguns alimentos parecem saudáveis, mas têm açúcar escondido. Fique de olho! Este jogo é educativo — não substitui orientação profissional.</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/caca.js') }}"></script>
+<script>
+  // manter tela ativa enquanto joga
+  effects.keepAwake();
+</script>
+{% endblock %}

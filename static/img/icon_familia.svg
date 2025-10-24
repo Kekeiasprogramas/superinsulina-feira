@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t d">
+  <title id="t">Ícone — Pais &amp; Professores</title>
+  <desc id="d">Família estilizada com dois adultos e uma criança ao centro, em estilo simples e amigável.</desc>
+
+  <defs>
+    <!-- Gradiente da moldura -->
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3AA6FF"/>
+      <stop offset="1" stop-color="#3CCF4E"/>
+    </linearGradient>
+
+    <!-- Sombra suave -->
+    <filter id="s" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".16"/>
+    </filter>
+
+    <!-- Cores de apoio -->
+    <linearGradient id="shirtL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B7E3FF"/>
+      <stop offset="1" stop-color="#9CC9FF"/>
+    </linearGradient>
+    <linearGradient id="shirtR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#BDF6C8"/>
+      <stop offset="1" stop-color="#8FE6A3"/>
+    </linearGradient>
+    <linearGradient id="shirtC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE58A"/>
+      <stop offset="1" stop-color="#FFD23F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Moldura arredondada -->
+  <rect x="12" y="12" rx="28" width="136" height="136" fill="url(#g)" filter="url(#s)"/>
+
+  <!-- Grupo da família -->
+  <g transform="translate(16,18)">
+    <!-- Adulto esquerdo -->
+    <g transform="translate(14,22)">
+      <circle cx="28" cy="22" r="12" fill="#FFD23F"/>
+      <rect x="10" y="36" width="36" height="32" rx="8" fill="url(#shirtL)" stroke="#E6F3FF" stroke-width="2"/>
+      <!-- braço para criança -->
+      <path d="M42 46 C56 46, 58 58, 66 60" fill="none" stroke="#E6F3FF" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Adulto direito -->
+    <g transform="translate(88,22)">
+      <circle cx="16" cy="22" r="12" fill="#FFD23F"/>
+      <rect x="0" y="36" width="36" height="32" rx="8" fill="url(#shirtR)" stroke="#E6F3FF" stroke-width="2"/>
+      <!-- braço para criança -->
+      <path d="M0 48 C-12 48, -22 58, -30 60" fill="none" stroke="#E6F3FF" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Criança ao centro -->
+    <g transform="translate(52,36)">
+      <circle cx="20" cy="18" r="10" fill="#FFD23F"/>
+      <rect x="6" y="28" width="28" height="26" rx="8" fill="url(#shirtC)" stroke="#FFF2B4" stroke-width="2"/>
+      <!-- mãos segurando dos adultos -->
+      <circle cx="0" cy="32" r="3" fill="#FFD23F"/>
+      <circle cx="40" cy="32" r="3" fill="#FFD23F"/>
+      <path d="M6 36 L0 32 M34 36 L40 32" stroke="#FFD23F" stroke-width="2" stroke-linecap="round"/>
+      <!-- detalhe de coração pequeno no peito -->
+      <path d="M20 38
+               c-2 -3 -7 -1 -7 2
+               c0 3 7 7 7 7
+               s7 -4 7 -7
+               c0 -3 -5 -5 -7 -2 z"
+            fill="#FF7A7A" opacity=".9"/>
+    </g>
+
+    <!-- Brilhinhos -->
+    <g fill="#FFFFFF" opacity=".9">
+      <circle cx="20" cy="8" r="2.2"/>
+      <circle cx="110" cy="10" r="2.2"/>
+      <circle cx="124" cy="28" r="1.8"/>
+      <circle cx="8" cy="30" r="1.8"/>
+    </g>
+  </g>
+</svg>

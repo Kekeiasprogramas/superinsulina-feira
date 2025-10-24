@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Entrar{% endblock %}
+{% block content %}
+<h1>Entrar</h1>
+<div class="panel">
+  <form method="post" class="form small">
+    <label>Usuário</label>
+    <input name="username" autocomplete="username" required>
+
+    <label>Senha</label>
+    <input name="password" type="password" autocomplete="current-password" required>
+
+    <button class="btn" type="submit">Entrar</button>
+    <a class="btn outline" href="{{ url_for('register') }}">Criar conta</a>
+  </form>
+</div>
+{% endblock %}

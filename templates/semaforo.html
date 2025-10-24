@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Semáforo do Lanche{% endblock %}
+
+{% block content %}
+<section class="hero mini">
+  <img src="{{ url_for('static', filename='img/icon_semaforo.svg') }}" alt="" class="hero-icon">
+  <div>
+    <h1>Semáforo do Lanche</h1>
+    <p>Monte o lanche e veja: <strong>Verde</strong> (legal), <strong>Amarelo</strong> (atenção) ou <strong>Vermelho</strong> (opa!).</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="row wrap gap12">
+    <div class="badge big">Semáforo: <span id="semStatus" class="status-pill">—</span></div>
+    <div class="badge">Pontos: <span id="semPoints">0</span></div>
+<div class="row gap8" id="semActions">
+  <button class="btn" id="btnSemSuggest" type="button">Sugestão Verde</button>
+  <button class="btn" id="btnSemSave" type="button">Salvar Favorito</button>
+  <button class="btn ghost" id="btnSemLoad" type="button">Carregar Favorito</button>
+  <button class="btn danger ghost" id="semClear" type="button">Limpar</button>
+</div>
+    <button id="semClear" class="btn outline">Limpar</button>
+  </div>
+
+  <!-- Meu lanche (selecionados) -->
+  <div class="panel mini mt12">
+    <h3>Meu Lanche</h3>
+    <div id="semChosen" class="chips"></div>
+    <p class="mini muted mt8">Dica: inclua <strong>fruta/legume</strong> + <strong>carboidrato do bem</strong> + <strong>proteína/lácteo</strong> e escolha <strong>água</strong> para beber.</p>
+  </div>
+
+  <!-- Itens por categoria são gerados via JS dentro deste grid -->
+  <div id="semGrid" class="grid four mt12"></div>
+
+  <div class="panel mini mt12">
+    <h3>Sugestões</h3>
+    <ul id="semTips" class="muted"></ul>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<link rel="preload" href="{{ url_for('static', filename='js/semaforo.js') }}" as="script">
+<script src="{{ url_for('static', filename='js/semaforo.js') }}"></script>
+
+<!-- Estilos leves só desta página -->
+<style>
+  .food-col .section-title{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+  .food-list{display:grid;grid-template-columns:1fr;gap:10px}
+  .food-item{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #e2e8f0;border-radius:14px;padding:10px;cursor:pointer;box-shadow:var(--shadow)}
+  .food-item:hover{border-color:var(--yellow)}
+  .food-item.selected{border-color:var(--blue);box-shadow:0 8px 24px rgba(58,166,255,.18)}
+  .food-emoji{font-size:22px;line-height:1}
+  .food-meta{font-size:.9rem;color:#556}
+  .pill-v{background:#e6ffed;color:#065f46;border:2px solid #10b981;border-radius:999px;padding:4px 8px;font-weight:800}
+  .pill-a{background:#fff7ed;color:#92400e;border:2px solid #f59e0b;border-radius:999px;padding:4px 8px;font-weight:800}
+  .pill-r{background:#fef2f2;color:#991b1b;border:2px solid #ef4444;border-radius:999px;padding:4px 8px;font-weight:800}
+  @media (max-width:960px){ #semGrid.grid.four{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ #semGrid.grid.four{grid-template-columns:1fr} }
+</style>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Guia Rápido — Hipo & Hiper{% endblock %}
+{% block content %}
+<div class="hero mini">
+  <img src="{{ url_for('static', filename='img/icon_semaforo.svg') }}" alt="" class="hero-icon">
+  <div>
+    <h1>Guia Rápido — Hipo & Hiper</h1>
+    <p class="muted">Material educativo para feira de ciências. Não substitui orientação médica.</p>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="row wrap gap12 align">
+    <button id="btnPrintGuia" class="btn small outline">Imprimir (A4)</button>
+  </div>
+
+  <div class="a4 guia">
+    <header class="a4-header">
+      <h2>Entendendo a Glicose</h2>
+      <p>A glicose é a “energia do corpo”. Pode ficar <strong>baixa</strong> (hipo) ou <strong>alta</strong> (hiper).</p>
+    </header>
+
+    <section class="guia-grid">
+      <article class="guia-card hipo">
+        <h3>Hipoglicemia (Baixa)</h3>
+        <p><span class="status-pill pill-low">Glicose baixa</span></p>
+        <ul>
+          <li>Tontura, tremedeira, suor frio, fome, dor de cabeça, sonolência.</li>
+          <li><strong>Ação rápida:</strong> ingerir 15 g de carboidrato simples (ex.: suco, balas de glicose, açúcar dissolvido).</li>
+          <li>Esperar 15 minutos e <strong>medir novamente</strong>.</li>
+          <li>Se persistir, repetir a dose e buscar orientação profissional.</li>
+        </ul>
+      </article>
+
+      <article class="guia-card hiper">
+        <h3>Hiperglicemia (Alta)</h3>
+        <p><span class="status-pill pill-high">Glicose alta</span></p>
+        <ul>
+          <li>Muita sede, vontade de urinar, cansaço, visão embaçada.</li>
+          <li><strong>Hidratar-se</strong> com água e fazer atividade leve (se indicado pelo profissional).</li>
+          <li>Conferir alimentação e horários de medicação conforme plano.</li>
+          <li>Se mantiver alto, procurar orientação profissional.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="guia-tips">
+      <h3>Dicas do Herói</h3>
+      <div class="chips">
+        <span class="chip">Beba água</span>
+        <span class="chip">Comida colorida</span>
+        <span class="chip">Brinque e mova-se</span>
+        <span class="chip">Durma bem</span>
+      </div>
+    </section>
+
+    <footer class="a4-footer">
+      <div class="a4-name">Projeto: <strong>Adventure of Life</strong></div>
+      <div class="a4-date">Data: <span id="guiaDateOut">—</span></div>
+      <div class="a4-sign">Assinatura:</div>
+    </footer>
+  </div>
+
+  <small class="muted print-only-note">Imprima em papel A4. Material educativo; em situações reais, siga a orientação da equipe de saúde.</small>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/guia.js') }}"></script>
+{% endblock %}

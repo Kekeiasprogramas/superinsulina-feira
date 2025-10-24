@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Certificado{% endblock %}
+{% block content %}
+<div class="hero mini">
+  <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" class="hero-icon">
+  <div>
+    <h1>Certificado de Aventura</h1>
+    <p class="muted">Imprima seu certificado com as estrelinhas conquistadas!</p>
+  </div>
+</div>
+
+<section class="panel">
+  <div class="row wrap gap12 align">
+    <label for="certNome"><strong>Nome do Herói:</strong></label>
+    <input id="certNome" class="input-lg" placeholder="Digite seu nome">
+    <button id="btnSaveCert" class="btn small">Salvar</button>
+    <button id="btnPrintCert" class="btn small outline">Imprimir</button>
+  </div>
+
+  <div class="a4 certificate">
+    <div class="cert-border">
+      <h2>Adventure of Life</h2>
+      <h3>Certificado de Conquista</h3>
+      <p>Conferimos a</p>
+      <div class="cert-name" id="certNomeOut">—</div>
+      <p>por participar da aventura saudável e conquistar:</p>
+      <div class="cert-stars" id="certStars">★</div>
+      <div class="cert-meta">
+        <span>Data: <strong id="certDateOut">—</strong></span>
+        <span>Assinatura: ________________________</span>
+      </div>
+    </div>
+  </div>
+  <small class="muted print-only-note">Dica: selecione papel A4 na impressão.</small>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/certificado.js') }}"></script>
+{% endblock %}

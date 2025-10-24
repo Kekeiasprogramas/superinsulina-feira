@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Rotulômetro{% endblock %}
+{% block content %}
+<h1>Rotulômetro</h1>
+<p>Quantos cubinhos de açúcar tem? Digite as <strong>gramas de açúcar</strong> do rótulo e veja a mágica! <span class="muted">(1 cubo ≈ 4 g)</span></p>
+
+<div class="panel">
+  <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">
+    <label>Gramas de açúcar (por porção):</label>
+    <input id="grams" type="number" min="0" step="1" value="12" style="max-width:120px">
+    <button class="btn" id="btnCalc">Calcular</button>
+    <div class="badge">🧊 Cubos: <span id="cubesNum">0</span></div>
+    <div class="badge" id="ratingBadge">—</div>
+  </div>
+  <div class="rotulo-area">
+    <canvas id="rotuloCanvas" width="900" height="360"></canvas>
+  </div>
+</div>
+
+<div class="panel mini">
+  <h3>Dicas</h3>
+  <ul>
+    <li>Até 2 cubos: <strong>Legal</strong> ✅</li>
+    <li>3–6 cubos: <strong>Atenção</strong> ⚠️</li>
+    <li>7+ cubos: <strong>Opa, muito</strong> ❗</li>
+  </ul>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/rotulo.js') }}"></script>
+{% endblock %}

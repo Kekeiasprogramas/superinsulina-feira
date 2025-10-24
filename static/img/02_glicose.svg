@@ -1,0 +1,14 @@
+<svg width="800" height="480" viewBox="0 0 800 480" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="480" fill="#E6F7FF"></rect>
+  <g stroke="#bae6fd" stroke-width="10">
+    <line x1="60" y1="240" x2="740" y2="240"></line>
+  </g>
+  <g>
+    <circle cx="140" cy="240" r="20" fill="#fecaca"></circle>
+    <circle cx="260" cy="240" r="20" fill="#fecaca"></circle>
+    <circle cx="380" cy="240" r="20" fill="#fecaca"></circle>
+    <circle cx="500" cy="240" r="20" fill="#fecaca"></circle>
+    <circle cx="620" cy="240" r="20" fill="#fecaca"></circle>
+  </g>
+  <text x="400" y="420" text-anchor="middle" font-size="26" font-family="Segoe UI, Roboto" fill="#0f172a">Comida vira bolinhas de glicose no sangue</text>
+</svg>

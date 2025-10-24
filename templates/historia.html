@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}História: A Chave da Energia{% endblock %}
+{% block content %}
+<div class="hero mini">
+  <img src="{{ url_for('static', filename='img/icon_historia.svg') }}" alt="" class="hero-icon">
+  <div>
+    <h1>A Chave da Energia</h1>
+    <p class="muted">Uma história curtinha para entender a glicose e a insulina.</p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="hist-wrap">
+    <div class="hist-illustration">
+      <img id="histImg" alt="Cena" />
+    </div>
+    <div class="hist-text content-to-read" id="histText"></div>
+  </div>
+
+  <div class="row wrap gap12 mt12">
+    <div class="badge">Página <span id="histPage">1</span>/<span id="histTotal">1</span></div>
+    <button id="histPrev" class="btn outline">◀️ Anterior</button>
+    <button id="histNext" class="btn">Próxima ▶️</button>
+    <button id="histSay" class="btn outline">🔊 Ler em voz alta</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/historia.js') }}"></script>
+{% endblock %}

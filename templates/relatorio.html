@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Relatório{% endblock %}
+{% block content %}
+<h1>Relatório do Progresso</h1>
+<p class="muted">Data: {{ today }} — Usuário: <strong>{{ current_user }}</strong></p>
+
+<div class="panel print-only-note">
+  <p>Use <strong>Ctrl+P</strong> (ou menu do navegador) para imprimir ou salvar em PDF.</p>
+</div>
+
+<div class="grid two">
+  <div class="panel">
+    <h2>Resumo</h2>
+    <ul id="resumo">
+      <li>Total de registros: <span id="totReg">0</span></li>
+      <li>Streak de dias “Boa”: <span id="streakOut">0</span></li>
+      <li>Estrelas: <span id="starsOut">0</span></li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>Foto do Herói</h2>
+    <div class="hero-photo">
+      <img id="photoOut" alt="Foto do herói" />
+    </div>
+    <a class="btn outline" href="{{ url_for('camera') }}" target="_blank">Tirar/Atualizar Foto</a>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Gráfico (últimos 30)</h2>
+  <canvas id="chartReport" height="200"></canvas>
+</div>
+
+<div class="panel">
+  <h2>Registros</h2>
+  <div class="table-wrap">
+    <table class="table" id="tblReport">
+      <thead>
+        <tr>
+          <th>Data</th><th>Humor</th><th>Tipo</th><th>Glicose</th><th>Classificação</th><th>Observação</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/relatorio.js') }}"></script>
+{% endblock %}
